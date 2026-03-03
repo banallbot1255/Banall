@@ -1,64 +1,138 @@
 import os
-import logging
-from os import getenv
-from pyrogram import Client, filters, idle
-from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
-from pyrogram.errors import ChatAdminRequired
+from pyrogram import Client, filters
+from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 
-logging.basicConfig(
-    level=logging.DEBUG,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logging.getLogger("pyrogram").setLevel(logging.WARNING)
+API_ID = int(os.environ.get("API_ID", 123456))
+API_HASH = os.environ.get("API_HASH", "YOUR_API_HASH")
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
 
-# config vars
-API_ID = int(os.getenv("API_ID"))
-API_HASH = os.getenv("API_HASH")
-BOT_TOKEN = os.getenv("BOT_TOKEN")
-OWNER = os.getenv("OWNER")
+app = Client("banallbot", api_id=API_ID, api_hash=API_HASH, bot_token=BOT_TOKEN)
 
-# pyrogram client
-app = Client(
-            "banall",
-            api_id=API_ID,
-            api_hash=API_HASH,
-            bot_token=BOT_TOKEN,
-)
+START_PIC = "https://telegra.ph/file/8e0a0c7b3f9f2f7c5b1d3.jpg"  # change to your image link
+SUPPORT_LINK = "https://t.me/your_support_group"
+UPDATE_LINK = "https://t.me/your_update_channel"
+OWNER_LINK = "https://t.me/MyselfNeon"
 
-@app.on_message(
-filters.command("start")
-& filters.private            
-)
-async def start_command(client, message: Message):
-  await message.reply_photo(
-                            photo = f"https://telegra.ph/file/fff2ee6f504bc061cb7d3.jpg",
-                            caption = f"ʜᴇʏ, ᴛʜɪs ɪs ᴀ sɪᴍᴘʟᴇ ʙᴀɴ ᴀʟʟ ʙᴏᴛ ᴡʜɪᴄʜ ɪs ʙᴀsᴇᴅ ᴏɴ ᴘʏʀᴏɢʀᴀᴍ ʟɪʙᴇʀᴀʀʏ ᴛᴏ ʙᴀɴ ᴏʀ ᴅᴇsᴛʀᴏʏ ᴀʟʟ ᴛʜᴇ ᴍᴇᴍʙᴇʀs ғʀᴏᴍ ᴀ ɢʀᴏᴜᴘ ᴡɪᴛʜ ɪɴ ᴀ ғᴇᴡ  sᴇᴄᴏɴᴅs!\n\nᴛᴏ ᴄʜᴇᴄᴋ ᴍʏ ᴀʙɪʟɪᴛʏ ɢɪʙ me ғᴜʟʟ ᴘᴏᴡᴇʀs\n\nᴛʏᴘᴇ /ʙᴀɴᴀʟʟ ᴛᴏ ꜱᴇᴇ ᴍᴀɢɪᴄ ɪɴ ɢʀᴏᴜᴘ.",
-  reply_markup=InlineKeyboardMarkup(
-            [
-                [
-                    InlineKeyboardButton(
-                        "ᴏᴡɴᴇʀ", url=f"https://t.me/{OWNER}")
-                ]       
-           ]
-      )
-)
+# -------------------- START --------------------
 
-@app.on_message(
-filters.command("banall") 
-& filters.group
-)
-async def banall_command(client, message: Message):
-    print("getting memebers from {}".format(message.chat.id))
-    async for i in app.get_chat_members(message.chat.id):
-        try:
-            await app.ban_chat_member(chat_id = message.chat.id, user_id = i.user.id)
-            print("kicked {} from {}".format(i.user.id, message.chat.id))
-        except Exception as e:
-            print("failed to kicked {} from {}".format(i.user.id, e))           
-    print("process completed")
-    
+@app.on_message(filters.command("start"))
+async def start(client, message):
+    user = message.from_user.mention
 
-# start bot client
-app.start()
-print("Banall-Bot Booted Successfully")
-idle()
+    text = f"""
+Hey {user} 👋
+
+Welcome to Banall Bot.
+
+Click the buttons below to explore.
+"""
+
+    buttons = InlineKeyboardMarkup([
+        [
+            InlineKeyboardButton("Help", callback_data="help"),
+            InlineKeyboardButton("About", callback_data="about")
+        ],
+        [
+            InlineKeyboardButton("Owner", url=OWNER_LINK)
+        ]
+    ])
+
+    await message.reply_photo(
+        photo=START_PIC,
+        caption=text,
+        reply_markup=buttons
+    )
+
+# -------------------- HELP --------------------
+
+@app.on_callback_query(filters.regex("help"))
+async def help_callback(client, query):
+
+    help_text = """
+Here you can manage ban features and bot controls.
+
+Use this bot carefully and responsibly.
+"""
+
+    buttons = InlineKeyboardMarkup([
+        [
+            InlineKeyboardButton("Back", callback_data="back")
+        ]
+    ])
+
+    await query.message.edit_text(
+        help_text,
+        reply_markup=buttons
+    )
+
+# -------------------- ABOUT --------------------
+
+@app.on_callback_query(filters.regex("about"))
+async def about_callback(client, query):
+
+    about_text = f"""
+‣ 📝 𝐌𝐘 𝐃𝐄𝐓𝐀𝐈𝐋𝐒
+
+• Mʏ Nᴀᴍᴇ : <a href="https://t.me/BanallBot">Banall Bot</a>
+• Mʏ Bᴇsᴛ Fʀɪᴇɴᴅ : <a href="{OWNER_LINK}">This Sweetie ❤️</a>
+• Dᴇᴠᴇʟᴏᴘᴇʀ : <a href="{OWNER_LINK}">@MyselfNeon</a>
+• Lɪʙʀᴀʀʏ : <a href="https://docs.pyrogram.org/">Pyrogram</a>
+• Lᴀɴɢᴜᴀɢᴇ : <a href="https://www.python.org/">Python 3</a>
+• Bᴏᴛ Sᴇʀᴠᴇʀ : <a href="https://heroku.com/">Heroku</a>
+• Bᴜɪʟᴅ Sᴛᴀᴛᴜs : v2.7 [Stable]
+"""
+
+    buttons = InlineKeyboardMarkup([
+        [
+            InlineKeyboardButton("Support", url=SUPPORT_LINK),
+            InlineKeyboardButton("Update", url=UPDATE_LINK)
+        ],
+        [
+            InlineKeyboardButton("Cancel", callback_data="cancel"),
+            InlineKeyboardButton("Back", callback_data="back")
+        ]
+    ])
+
+    await query.message.edit_text(
+        about_text,
+        reply_markup=buttons,
+        disable_web_page_preview=True
+    )
+
+# -------------------- BACK --------------------
+
+@app.on_callback_query(filters.regex("back"))
+async def back_callback(client, query):
+
+    user = query.from_user.mention
+
+    text = f"""
+Hey {user} 👋
+
+Welcome back to Banall Bot.
+"""
+
+    buttons = InlineKeyboardMarkup([
+        [
+            InlineKeyboardButton("Help", callback_data="help"),
+            InlineKeyboardButton("About", callback_data="about")
+        ],
+        [
+            InlineKeyboardButton("Owner", url=OWNER_LINK)
+        ]
+    ])
+
+    await query.message.edit_caption(
+        caption=text,
+        reply_markup=buttons
+    )
+
+# -------------------- CANCEL --------------------
+
+@app.on_callback_query(filters.regex("cancel"))
+async def cancel_callback(client, query):
+    await query.message.delete()
+
+# -------------------- RUN --------------------
+
+app.run()
