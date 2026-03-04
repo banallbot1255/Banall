@@ -3,6 +3,7 @@ import logging
 import asyncio
 from pyrogram import Client, filters
 from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
+from pyrogram.types import InputMediaPhoto
 
 logging.basicConfig(
     level=logging.INFO,
@@ -114,8 +115,6 @@ Commands:
 
 # ---------------- ABOUT ----------------
 
-from pyrogram.types import InputMediaPhoto
-
 @app.on_callback_query(filters.regex("^about$"))
 async def about_callback(client, query):
 
@@ -196,6 +195,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
