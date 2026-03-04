@@ -15,7 +15,7 @@ API_HASH = os.environ.get("API_HASH", "YOUR_API_HASH")
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
 
 # FORCE JOIN CHANNEL ID
-FORCE_CHANNEL = int(os.environ.get("FORCE_CHANNEL", ))
+FORCE_CHANNEL = int(os.environ.get("FORCE_CHANNEL", -1003855094263))
 
 BOT_USERNAME = "TGBANALLROBOT"
 
@@ -261,5 +261,6 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
