@@ -96,18 +96,12 @@ async def banall(client, message: Message):
 async def unbanall(client, message: Message):
 
     chat_id = message.chat.id
-    count = 0
 
-    async for banned in client.get_chat_members(chat_id, filter="kicked"):
-
+    async for member in client.get_chat_members(chat_id, filter="kicked"):
         try:
-            await client.unban_chat_member(chat_id, banned.user.id)
-            count += 1
-
+            await client.unban_chat_member(chat_id, member.user.id)
         except:
             pass
-
-    await message.reply_text(f"✅ UnbanAll Completed\n\nTotal Unbanned: {count}")
 
 
 # ---------------- HELP ----------------
@@ -140,15 +134,14 @@ Commands:
 async def about_callback(client, query):
 
     about_text = f"""
-‣ 📝 <b>MY DETAILS</b>
+‣ 📝 𝐌𝐘 𝐃𝐄𝐓𝐀𝐈𝐋𝐒
 
-• My Name : <a href="https://t.me/BanallBot">Banall Bot</a>
-• My Best Friend : <a href="{OWNER_LINK}">This Sweetie ❤️</a>
-• Developer : <a href="{OWNER_LINK}">@MyselfNeon</a>
-• Library : <a href="https://docs.pyrogram.org/">Pyrogram</a>
-• Language : <a href="https://www.python.org/">Python 3</a>
-• Bot Server : <a href="https://heroku.com/">Heroku</a>
-• Build Status : v2.7 [Stable]
+• Mʏ Nᴀᴍᴇ : <a href="https://t.me/BanallBot">Banall Bot</a>
+• Dᴇᴠᴇʟᴏᴘᴇʀ : <a href="{OWNER_LINK}">MyselfNeon</a>
+• Lɪʙʀᴀʀʏ : <a href="https://docs.pyrogram.org/">Pyrogram</a>
+• Lᴀɴɢᴜᴀɢᴇ : <a href="https://www.python.org/">Python 3</a>
+• Bᴏᴛ Sᴇʀᴠᴇʀ : <a href="https://www.heroku.com/">Heroku</a>
+• Bᴜɪʟᴅ Sᴛᴀᴛᴜs : v2.7 [Stable]
 """
 
     buttons = InlineKeyboardMarkup([
@@ -216,4 +209,5 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
