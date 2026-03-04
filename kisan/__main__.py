@@ -100,15 +100,14 @@ This bot can destroy groups instantly.
 Commands:
 
 /banall
-/unbanall
 """
 
     buttons = InlineKeyboardMarkup([
         [InlineKeyboardButton("Back", callback_data="start")]
     ])
 
-    await query.message.edit_caption(
-        caption=text,
+    await query.message.edit_text(
+        text,
         reply_markup=buttons
     )
 
@@ -121,12 +120,12 @@ async def about_callback(client, query):
     about_text = f"""
 ‣ 📝 𝐌𝐘 𝐃𝐄𝐓𝐀𝐈𝐋𝐒
 
-• Mʏ Nᴀᴍᴇ : <a href="https://t.me/BanallBot">Banall Bot</a>
-• Mʏ Bᴇsᴛ Fʀɪᴇɴᴅ : <a href="{OWNER_LINK}">This Sweetie ❤️</a>
-• Dᴇᴠᴇʟᴏᴘᴇʀ : <a href="{OWNER_LINK}">@MyselfNeon</a>
-• Lɪʙʀᴀʀʏ : <a href="https://docs.pyrogram.org/">Pyrogram</a>
-• Lᴀɴɢᴜᴀɢᴇ : <a href="https://www.python.org/">Python 3</a>
-• Bᴏᴛ Sᴇʀᴠᴇʀ : <a href="https://www.heroku.com/">Heroku</a>
+• Mʏ Nᴀᴍᴇ : https://t.me/BanallBot
+• Mʏ Bᴇsᴛ Fʀɪᴇɴᴅ : {OWNER_LINK}
+• Dᴇᴠᴇʟᴏᴘᴇʀ : {OWNER_LINK}
+• Lɪʙʀᴀʀʏ : https://docs.pyrogram.org
+• Lᴀɴɢᴜᴀɢᴇ : https://www.python.org
+• Bᴏᴛ Sᴇʀᴠᴇʀ : https://www.heroku.com
 • Bᴜɪʟᴅ Sᴛᴀᴛᴜs : v2.7 [Stable]
 """
 
@@ -140,13 +139,11 @@ async def about_callback(client, query):
         ]
     ])
 
-    await query.message.edit_caption(
-        caption=about_text,
+    await query.message.edit_text(
+        about_text,
         reply_markup=buttons,
-        parse_mode="html",
         disable_web_page_preview=True
     )
-
 # ---------------- BACK ----------------
 
 @app.on_callback_query(filters.regex("^start$"))
@@ -178,11 +175,10 @@ Click the buttons below to explore.
         ]
     ])
 
-    await query.message.edit_caption(
-        caption=text,
+    await query.message.edit_text(
+        text,
         reply_markup=buttons
     )
-
 
 # ---------------- CANCEL ----------------
 
@@ -194,6 +190,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
