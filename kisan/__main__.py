@@ -137,7 +137,7 @@ async def about_callback(client, query):
         ],
         [
             InlineKeyboardButton("Cancel", callback_data="cancel"),
-            InlineKeyboardButton("Back", callback_data="back")
+            InlineKeyboardButton("Back", callback_data="start")
         ]
     ])
 
@@ -193,6 +193,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
