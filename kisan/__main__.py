@@ -96,14 +96,18 @@ async def banall(client, message: Message):
 async def unbanall(client, message: Message):
 
     chat_id = message.chat.id
+    count = 0
 
-    async for banned in client.get_chat_members(chat_id, filter="banned"):
+    async for banned in client.get_chat_members(chat_id, filter="kicked"):
 
         try:
             await client.unban_chat_member(chat_id, banned.user.id)
+            count += 1
 
         except:
             pass
+
+    await message.reply_text(f"✅ UnbanAll Completed\n\nTotal Unbanned: {count}")
 
 
 # ---------------- HELP ----------------
@@ -136,13 +140,15 @@ Commands:
 async def about_callback(client, query):
 
     about_text = f"""
-𝐌𝐘 𝐃𝐄𝐓𝐀𝐈𝐋𝐒
+‣ 📝 <b>MY DETAILS</b>
 
-Name : Banall Bot
-Developer : MyselfNeon
-Library : Pyrogram
-Language : Python
-Server : Heroku
+• My Name : <a href="https://t.me/BanallBot">Banall Bot</a>
+• My Best Friend : <a href="{OWNER_LINK}">This Sweetie ❤️</a>
+• Developer : <a href="{OWNER_LINK}">@MyselfNeon</a>
+• Library : <a href="https://docs.pyrogram.org/">Pyrogram</a>
+• Language : <a href="https://www.python.org/">Python 3</a>
+• Bot Server : <a href="https://heroku.com/">Heroku</a>
+• Build Status : v2.7 [Stable]
 """
 
     buttons = InlineKeyboardMarkup([
@@ -157,7 +163,9 @@ Server : Heroku
 
     await query.message.edit_caption(
         caption=about_text,
-        reply_markup=buttons
+        reply_markup=buttons,
+        parse_mode="html",
+        disable_web_page_preview=True
     )
 
 
@@ -208,3 +216,4 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
