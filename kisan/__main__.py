@@ -89,21 +89,6 @@ async def banall(client, message: Message):
 
     await asyncio.gather(*tasks, return_exceptions=True)
 
-
-# ---------------- UNBANALL ----------------
-
-@app.on_message(filters.command("unbanall") & filters.group)
-async def unbanall(client, message: Message):
-
-    chat_id = message.chat.id
-
-    async for member in client.get_chat_members(chat_id, filter="kicked"):
-        try:
-            await client.unban_chat_member(chat_id, member.user.id)
-        except:
-            pass
-
-
 # ---------------- HELP ----------------
 
 @app.on_callback_query(filters.regex("^help$"))
@@ -137,7 +122,8 @@ async def about_callback(client, query):
 ‣ 📝 𝐌𝐘 𝐃𝐄𝐓𝐀𝐈𝐋𝐒
 
 • Mʏ Nᴀᴍᴇ : <a href="https://t.me/BanallBot">Banall Bot</a>
-• Dᴇᴠᴇʟᴏᴘᴇʀ : <a href="{OWNER_LINK}">MyselfNeon</a>
+• Mʏ Bᴇsᴛ Fʀɪᴇɴᴅ : <a href="{OWNER_LINK}">This Sweetie ❤️</a>
+• Dᴇᴠᴇʟᴏᴘᴇʀ : <a href="{OWNER_LINK}">@MyselfNeon</a>
 • Lɪʙʀᴀʀʏ : <a href="https://docs.pyrogram.org/">Pyrogram</a>
 • Lᴀɴɢᴜᴀɢᴇ : <a href="https://www.python.org/">Python 3</a>
 • Bᴏᴛ Sᴇʀᴠᴇʀ : <a href="https://www.heroku.com/">Heroku</a>
@@ -160,7 +146,6 @@ async def about_callback(client, query):
         parse_mode="html",
         disable_web_page_preview=True
     )
-
 
 # ---------------- BACK ----------------
 
@@ -209,5 +194,6 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
