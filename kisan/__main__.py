@@ -8,10 +8,10 @@ BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
 
 app = Client("banallbot", api_id=API_ID, api_hash=API_HASH, bot_token=BOT_TOKEN)
 
-START_PIC = "https://telegra.ph/file/8e0a0c7b3f9f2f7c5b1d3.jpg"  # change to your image link
+START_PIC = "https://i.ibb.co/xKqDYCKS/file-28.jpg"  # change to your image link
 SUPPORT_LINK = "https://t.me/your_support_group"
 UPDATE_LINK = "https://t.me/your_update_channel"
-OWNER_LINK = "https://t.me/MyselfNeon"
+OWNER_LINK = "https://t.me/C4DX1"
 
 # -------------------- START --------------------
 
