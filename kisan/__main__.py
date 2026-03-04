@@ -48,18 +48,24 @@ async def check_join(client, user_id):
     return False
 
 
-# ---------------- GET INVITE LINK --------------
+# ---------------- AUTO INVITE LINK --------------
 
 async def get_invite_link(client):
 
     try:
+
         chat = await client.get_chat(FORCE_CHANNEL)
 
-        invite = chat.invite_link
+        # Public channel
+        if chat.username:
+            return f"https://t.me/{chat.username}"
 
-        if not invite:
-            invite = await client.export_chat_invite_link(FORCE_CHANNEL)
+        # Private channel
+        if chat.invite_link:
+            return chat.invite_link
 
+        # Generate new invite
+        invite = await client.export_chat_invite_link(FORCE_CHANNEL)
         return invite
 
     except Exception as e:
@@ -148,7 +154,6 @@ async def try_again(client, query):
         return
 
     await query.message.delete()
-
     await start(client, query.message)
 
 
@@ -193,10 +198,7 @@ async def help_callback(client, query):
         [InlineKeyboardButton("Back", callback_data="start")]
     ])
 
-    await query.message.edit_text(
-        text,
-        reply_markup=buttons
-    )
+    await query.message.edit_text(text, reply_markup=buttons)
 
 
 # ---------------- ABOUT ----------------
@@ -264,10 +266,7 @@ Click the buttons below to explore.
         ]
     ])
 
-    await query.message.edit_text(
-        text,
-        reply_markup=buttons
-    )
+    await query.message.edit_text(text, reply_markup=buttons)
 
 
 # ---------------- CANCEL ----------------
