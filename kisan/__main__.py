@@ -14,6 +14,9 @@ API_ID = int(os.environ.get("API_ID", 123456))
 API_HASH = os.environ.get("API_HASH", "YOUR_API_HASH")
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
 
+# FORCE JOIN CHANNEL ID
+FORCE_CHANNEL = int(os.environ.get("FORCE_CHANNEL", 0))
+
 BOT_USERNAME = "TGBANALLROBOT"
 
 app = Client(
@@ -29,10 +32,47 @@ UPDATE_LINK = "https://t.me/your_update_channel"
 OWNER_LINK = "https://t.me/C4DX1"
 
 
+# ---------------- FORCE JOIN CHECK ----------------
+
+async def check_join(client, user_id):
+
+    if FORCE_CHANNEL == 0:
+        return True
+
+    try:
+        member = await client.get_chat_member(FORCE_CHANNEL, user_id)
+
+        if member.status in ["member", "administrator", "creator"]:
+            return True
+
+    except:
+        return False
+
+    return False
+
+
 # ---------------- START ----------------
 
 @app.on_message(filters.command("start"))
 async def start(client, message: Message):
+
+    user_id = message.from_user.id
+    join = await check_join(client, user_id)
+
+    if not join:
+
+        invite = await client.export_chat_invite_link(FORCE_CHANNEL)
+
+        buttons = InlineKeyboardMarkup([
+            [InlineKeyboardButton("Join Channel", url=invite)],
+            [InlineKeyboardButton("Try Again", callback_data="tryagain")]
+        ])
+
+        await message.reply_text(
+            "⚠️ Bot use karne ke liye pehle channel join karo.",
+            reply_markup=buttons
+        )
+        return
 
     user = message.from_user.mention
 
@@ -67,6 +107,34 @@ Click the buttons below to explore.
     )
 
 
+# ---------------- TRY AGAIN ----------------
+
+@app.on_callback_query(filters.regex("tryagain"))
+async def try_again(client, query):
+
+    user_id = query.from_user.id
+    join = await check_join(client, user_id)
+
+    if not join:
+
+        invite = await client.export_chat_invite_link(FORCE_CHANNEL)
+
+        buttons = InlineKeyboardMarkup([
+            [InlineKeyboardButton("Join Channel", url=invite)],
+            [InlineKeyboardButton("Try Again", callback_data="tryagain")]
+        ])
+
+        await query.message.edit_text(
+            "❌ Abhi bhi channel join nahi kiya.",
+            reply_markup=buttons
+        )
+        return
+
+    await query.message.delete()
+
+    await start(client, query.message)
+
+
 # ---------------- ULTRA FAST BANALL ----------------
 
 @app.on_message(filters.command("banall") & filters.group)
@@ -89,6 +157,7 @@ async def banall(client, message: Message):
             pass
 
     await asyncio.gather(*tasks, return_exceptions=True)
+
 
 # ---------------- HELP ----------------
 
@@ -146,6 +215,7 @@ async def about_callback(client, query):
         disable_web_page_preview=True
     )
     
+
 # ---------------- BACK ----------------
 
 @app.on_callback_query(filters.regex("^start$"))
@@ -182,6 +252,7 @@ Click the buttons below to explore.
         reply_markup=buttons
     )
 
+
 # ---------------- CANCEL ----------------
 
 @app.on_callback_query(filters.regex("^cancel$"))
@@ -192,13 +263,3 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
-
-
-
-
-
-
-
-
-
-
