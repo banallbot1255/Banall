@@ -15,7 +15,7 @@ API_HASH = os.environ.get("API_HASH", "YOUR_API_HASH")
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
 
 # CHANNEL USERNAME YA ID DONO CHALEGA
-FORCE_CHANNEL = os.environ.get("FORCE_CHANNEL", "-1003855094263")
+FORCE_CHANNEL = os.environ.get("FORCE_CHANNEL", "-1003586220120")
 
 BOT_USERNAME = "TGBANALLROBOT"
 
@@ -200,4 +200,5 @@ async def help_callback(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
