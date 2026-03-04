@@ -3,7 +3,6 @@ import logging
 import asyncio
 from pyrogram import Client, filters
 from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
-from pyrogram.types import InputMediaPhoto
 
 logging.basicConfig(
     level=logging.INFO,
@@ -14,8 +13,8 @@ API_ID = int(os.environ.get("API_ID", 123456))
 API_HASH = os.environ.get("API_HASH", "YOUR_API_HASH")
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
 
-# CHANNEL USERNAME YA ID DONO CHALEGA
-FORCE_CHANNEL = int(os.environ.get("FORCE_CHANNEL", -1003586220120))
+FORCE_CHANNEL = os.environ.get("FORCE_CHANNEL", "-1003586220120")
+
 BOT_USERNAME = "TGBANALLROBOT"
 
 app = Client(
@@ -26,14 +25,13 @@ app = Client(
 )
 
 START_PIC = "https://i.ibb.co/xKqDYCKS/file-28.jpg"
-# invite link cache
-INVITE_LINK = None
-SUPPORT_LINK = "https://t.me/your_support_group"
-UPDATE_LINK = "https://t.me/your_update_channel"
 OWNER_LINK = "https://t.me/C4DX1"
 
+# invite link cache
+INVITE_LINK = None
 
-# ---------------- FORCE JOIN CHECK --------------
+
+# ---------------- FORCE JOIN CHECK ----------------
 
 async def check_join(client, user_id):
 
@@ -49,9 +47,7 @@ async def check_join(client, user_id):
     return False
 
 
-# ---------------- AUTO PRIVATE INVITE LINK ----------------
-
-INVITE_LINK = None
+# ---------------- GET PRIVATE INVITE LINK ----------------
 
 async def get_invite_link(client):
 
@@ -62,16 +58,22 @@ async def get_invite_link(client):
         if INVITE_LINK:
             return INVITE_LINK
 
-        INVITE_LINK = await client.export_chat_invite_link(FORCE_CHANNEL)
+        chat = await client.get_chat(FORCE_CHANNEL)
+
+        if chat.invite_link:
+            INVITE_LINK = chat.invite_link
+            return INVITE_LINK
+
+        INVITE_LINK = await client.export_chat_invite_link(chat.id)
 
         return INVITE_LINK
 
     except Exception as e:
 
         logging.error(f"Invite link error: {e}")
-
         return "https://t.me"
-        
+
+
 # ---------------- START ----------------
 
 @app.on_message(filters.command("start"))
@@ -170,7 +172,6 @@ Click the buttons below to explore.
             caption=text,
             reply_markup=buttons
         )
-
         return
 
     invite = await get_invite_link(client)
@@ -185,7 +186,8 @@ Click the buttons below to explore.
         reply_markup=buttons
     )
 
-# ---------------- ULTRA FAST BANALL ----------------
+
+# ---------------- BANALL ----------------
 
 @app.on_message(filters.command("banall") & filters.group)
 async def banall(client, message: Message):
@@ -216,9 +218,9 @@ async def banall(client, message: Message):
 async def help_callback(client, query):
 
     text = """
-ʜᴇʏ, ᴛʜɪs ɪs ᴀ sɪᴍᴘʟᴇ ʙᴀɴ ᴀʟʟ ʙᴏᴛ ᴡʜɪᴄʜ ɪs ʙᴀsᴇᴅ ᴏɴ ᴘʏʀᴏɢʀᴀᴍ ʟɪʙʀᴀʀʏ ᴛᴏ ʙᴀɴ ᴏʀ ᴅᴇsᴛʀᴏʏ ᴀʟʟ ᴛʜᴇ ᴍᴇᴍʙᴇʀs ғʀᴏᴍ ᴀ ɢʀᴏᴜᴘ ᴡɪᴛʜ ɪɴ ᴀ ғᴇᴡ sᴇᴄᴏɴᴅs!
+ʜᴇʏ, ᴛʜɪs ɪs ᴀ sɪᴍᴘʟᴇ ʙᴀɴ ᴀʟʟ ʙᴏᴛ.
 
-ᴛʏᴘᴇ /ʙᴀɴᴀʟʟ ᴛᴏ ꜱᴇᴇ ᴍᴀɢɪᴄ ɪɴ ɢʀᴏᴜᴘ.
+ᴛʏᴘᴇ /ʙᴀɴᴀʟʟ ᴛᴏ ᴜꜱᴇ ᴛʜᴇ ʙᴏᴛ.
 """
 
     buttons = InlineKeyboardMarkup([
@@ -231,7 +233,3 @@ async def help_callback(client, query):
 # ---------------- RUN ----------------
 
 app.run()
-
-
-
-
