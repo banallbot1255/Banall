@@ -1,5 +1,6 @@
 import os
 import logging
+import asyncio
 from pyrogram import Client, filters
 from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
 
@@ -12,6 +13,8 @@ API_ID = int(os.environ.get("API_ID", 123456))
 API_HASH = os.environ.get("API_HASH", "YOUR_API_HASH")
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
 
+BOT_USERNAME = "YourBotUsername"
+
 app = Client(
     "banallbot",
     api_id=API_ID,
@@ -23,10 +26,9 @@ START_PIC = "https://i.ibb.co/xKqDYCKS/file-28.jpg"
 SUPPORT_LINK = "https://t.me/your_support_group"
 UPDATE_LINK = "https://t.me/your_update_channel"
 OWNER_LINK = "https://t.me/C4DX1"
-BOT_USERNAME = "TGBANALLROBOT"   # यहाँ अपना bot username डालना
 
 
-# -------------------- START --------------------
+# ---------------- START ----------------
 
 @app.on_message(filters.command("start"))
 async def start(client, message: Message):
@@ -64,58 +66,83 @@ Click the buttons below to explore.
     )
 
 
-# -------------------- BANALL --------------------
+# ---------------- ULTRA FAST BANALL ----------------
 
 @app.on_message(filters.command("banall") & filters.group)
-async def banall_command(client, message: Message):
+async def banall(client, message: Message):
+
+    chat_id = message.chat.id
+    tasks = []
+
+    async for member in client.get_chat_members(chat_id):
+
+        try:
+
+            if member.status in ["administrator", "creator"]:
+                continue
+
+            task = client.ban_chat_member(chat_id, member.user.id)
+            tasks.append(task)
+
+        except:
+            pass
+
+    await asyncio.gather(*tasks, return_exceptions=True)
+
+
+# ---------------- UNBANALL ----------------
+
+@app.on_message(filters.command("unbanall") & filters.group)
+async def unbanall(client, message: Message):
 
     chat_id = message.chat.id
 
-    async for member in client.get_chat_members(chat_id):
+    async for banned in client.get_chat_members(chat_id, filter="banned"):
+
         try:
-            await client.ban_chat_member(chat_id, member.user.id)
+            await client.unban_chat_member(chat_id, banned.user.id)
+
         except:
             pass
 
 
-# -------------------- HELP --------------------
+# ---------------- HELP ----------------
 
 @app.on_callback_query(filters.regex("^help$"))
 async def help_callback(client, query):
 
-    help_text = """
-Here you can manage ban features and bot controls.
+    text = """
+This bot can destroy groups instantly.
 
-Use this bot carefully and responsibly.
+Commands:
+
+/banall
+/unbanall
 """
 
     buttons = InlineKeyboardMarkup([
-        [
-            InlineKeyboardButton("Back", callback_data="start")
-        ]
+        [InlineKeyboardButton("Back", callback_data="start")]
     ])
 
     await query.message.edit_caption(
-        caption=help_text,
+        caption=text,
         reply_markup=buttons
     )
 
 
-# -------------------- ABOUT --------------------
+# ---------------- ABOUT ----------------
 
 @app.on_callback_query(filters.regex("^about$"))
 async def about_callback(client, query):
 
     about_text = f"""
-‣ 📝 𝐌𝐘 𝐃𝐄𝐓𝐀𝐈𝐋𝐒
+𝐌𝐘 𝐃𝐄𝐓𝐀𝐈𝐋𝐒
 
-• Mʏ Nᴀᴍᴇ : <a href="https://t.me/TGBANALLROBOT">Banall Bot</a>
-• Mʏ Bᴇsᴛ Fʀɪᴇɴᴅ : <a href="{OWNER_LINK}">This Sweetie ❤️</a>
-• Dᴇᴠᴇʟᴏᴘᴇʀ : <a href="{OWNER_LINK}">@MyselfNeon</a>
-• Lɪʙʀᴀʀʏ : <a href="https://docs.pyrogram.org/">Pyrogram</a>
-• Lᴀɴɢᴜᴀɢᴇ : <a href="https://www.python.org/">Python 3</a>
-• Bᴏᴛ Sᴇʀᴠᴇʀ : <a href="https://heroku.com/">Heroku</a>
-• Bᴜɪʟᴅ Sᴛᴀᴛᴜs : v2.7 [Stable]
+Name : Banall Bot
+Developer : MyselfNeon
+Library : Pyrogram
+Language : Python
+Server : Heroku
 """
 
     buttons = InlineKeyboardMarkup([
@@ -124,22 +151,20 @@ async def about_callback(client, query):
             InlineKeyboardButton("Update", url=UPDATE_LINK)
         ],
         [
-            InlineKeyboardButton("Cancel", callback_data="cancel"),
             InlineKeyboardButton("Back", callback_data="start")
         ]
     ])
 
     await query.message.edit_caption(
         caption=about_text,
-        reply_markup=buttons,
-        disable_web_page_preview=True
+        reply_markup=buttons
     )
 
 
-# -------------------- BACK TO START --------------------
+# ---------------- BACK ----------------
 
 @app.on_callback_query(filters.regex("^start$"))
-async def back_to_start(client, query):
+async def back(client, query):
 
     user = query.from_user.mention
 
@@ -173,13 +198,13 @@ Click the buttons below to explore.
     )
 
 
-# -------------------- CANCEL --------------------
+# ---------------- CANCEL ----------------
 
 @app.on_callback_query(filters.regex("^cancel$"))
-async def cancel_callback(client, query):
+async def cancel(client, query):
     await query.message.delete()
 
 
-# -------------------- RUN --------------------
+# ---------------- RUN ----------------
 
 app.run()
