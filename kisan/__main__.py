@@ -30,9 +30,7 @@ Hey {user} 👋
 
 Welcome to Banall Bot.
 
-Add me to a group and give me admin rights.
-
-Then type /banall to see the magic.
+Add me in a group and type /banall
 """
 
     buttons = InlineKeyboardMarkup([
@@ -58,34 +56,42 @@ Then type /banall to see the magic.
 async def ban_all(client, message: Message):
 
     chat_id = message.chat.id
+    user_id = message.from_user.id
 
-    await message.reply_text("⚡ BanAll Started...")
+    member = await client.get_chat_member(chat_id, user_id)
+
+    # admin permission check
+    if member.status not in ["administrator", "creator"]:
+        await message.reply_text("❌ Only admins can use this command.")
+        return
+
+    if member.status == "administrator" and not member.privileges.can_restrict_members:
+        await message.reply_text("❌ You need Ban Users permission.")
+        return
+
+    msg = await message.reply_text("⚡ BanAll Started...")
 
     banned = 0
 
-    async for member in app.get_chat_members(chat_id):
+    async for member in client.get_chat_members(chat_id):
 
         try:
-
-            # skip bots
-            if member.user.is_bot:
-                continue
-
-            # skip admins
+            # admins skip
             if member.status in ["administrator", "creator"]:
                 continue
 
-            await app.ban_chat_member(chat_id, member.user.id)
+            await client.ban_chat_member(chat_id, member.user.id)
 
             banned += 1
 
         except ChatAdminRequired:
-            await message.reply_text("❌ I need Ban Users permission.")
+            await message.reply_text("❌ Bot needs Ban Users permission.")
             return
+
         except Exception:
             pass
 
-    await message.reply_text(f"✅ BanAll Completed\n\nTotal Banned: {banned}")
+    await msg.edit_text(f"✅ BanAll Completed\n\nTotal Banned: {banned}")
 
 
 # -------------------- HELP --------------------
@@ -93,10 +99,10 @@ async def ban_all(client, message: Message):
 @app.on_callback_query(filters.regex("help"))
 async def help_callback(client, query):
 
-    help_text = """
-Use /banall in a group.
+    text = """
+Commands:
 
-Bot will ban all members except admins.
+/banall - Ban all members from group
 """
 
     buttons = InlineKeyboardMarkup([
@@ -105,7 +111,7 @@ Bot will ban all members except admins.
         ]
     ])
 
-    await query.message.edit_text(help_text, reply_markup=buttons)
+    await query.message.edit_text(text, reply_markup=buttons)
 
 
 # -------------------- ABOUT --------------------
@@ -114,10 +120,10 @@ Bot will ban all members except admins.
 async def about_callback(client, query):
 
     about_text = f"""
-‣ 📝 MY DETAILS
+‣ 📝 𝐌𝐘 𝐃𝐄𝐓𝐀𝐈𝐋𝐒
 
 • Name : Banall Bot
-• Developer : <a href="{OWNER_LINK}">Owner</a>
+• Developer : {OWNER_LINK}
 • Library : Pyrogram
 • Language : Python 3
 • Server : Heroku
@@ -164,7 +170,10 @@ Welcome back to Banall Bot.
         ]
     ])
 
-    await query.message.edit_caption(caption=text, reply_markup=buttons)
+    await query.message.edit_caption(
+        caption=text,
+        reply_markup=buttons
+    )
 
 
 # -------------------- CANCEL --------------------
