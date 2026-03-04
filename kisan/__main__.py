@@ -14,8 +14,8 @@ API_ID = int(os.environ.get("API_ID", 123456))
 API_HASH = os.environ.get("API_HASH", "YOUR_API_HASH")
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
 
-# FORCE JOIN CHANNEL ID
-FORCE_CHANNEL = int(os.environ.get("FORCE_CHANNEL", -1003855094263))
+# CHANNEL USERNAME YA ID DONO CHALEGA
+FORCE_CHANNEL = os.environ.get("FORCE_CHANNEL", "-1003855094263")
 
 BOT_USERNAME = "TGBANALLROBOT"
 
@@ -56,21 +56,22 @@ async def get_invite_link(client):
 
         chat = await client.get_chat(FORCE_CHANNEL)
 
-        # Public channel
+        # PUBLIC CHANNEL
         if chat.username:
             return f"https://t.me/{chat.username}"
 
-        # Private channel
+        # PRIVATE CHANNEL
         if chat.invite_link:
             return chat.invite_link
 
-        # Generate new invite
-        invite = await client.export_chat_invite_link(FORCE_CHANNEL)
+        # NEW INVITE CREATE
+        invite = await client.export_chat_invite_link(chat.id)
+
         return invite
 
     except Exception as e:
         logging.error(f"Invite link error: {e}")
-        return "https://t.me/"
+        return "https://t.me"
 
 
 # ---------------- START ----------------
@@ -136,9 +137,10 @@ Click the buttons below to explore.
 async def try_again(client, query):
 
     user_id = query.from_user.id
-    join = await check_join(client, user_id)
 
-    if not join:
+    joined = await check_join(client, user_id)
+
+    if not joined:
 
         invite = await get_invite_link(client)
 
@@ -154,6 +156,7 @@ async def try_again(client, query):
         return
 
     await query.message.delete()
+
     await start(client, query.message)
 
 
@@ -172,8 +175,9 @@ async def banall(client, message: Message):
             if member.status in ["administrator", "creator"]:
                 continue
 
-            task = client.ban_chat_member(chat_id, member.user.id)
-            tasks.append(task)
+            tasks.append(
+                client.ban_chat_member(chat_id, member.user.id)
+            )
 
         except:
             pass
@@ -187,9 +191,7 @@ async def banall(client, message: Message):
 async def help_callback(client, query):
 
     text = """
-ʜᴇʏ, ᴛʜɪs ɪs ᴀ sɪᴍᴘʟᴇ ʙᴀɴ ᴀʟʟ ʙᴏᴛ ᴡʜɪᴄʜ ɪs ʙᴀsᴇᴅ ᴏɴ ᴘʏʀᴏɢʀᴀᴍ ʟɪʙᴇʀᴀʀʏ ᴛᴏ ʙᴀɴ ᴏʀ ᴅᴇsᴛʀᴏʏ ᴀʟʟ ᴛʜᴇ ᴍᴇᴍʙᴇʀs ғʀᴏᴍ ᴀ ɢʀᴏᴜᴘ ᴡɪᴛʜ ɪɴ ᴀ ғᴇᴡ sᴇᴄᴏɴᴅs!
-
-ᴛᴏ ᴄʜᴇᴄᴋ ᴍʏ ᴀʙɪʟɪᴛʏ ɢɪʙ me ғᴜʟʟ ᴘᴏᴡᴇʀs
+ʜᴇʏ, ᴛʜɪs ɪs ᴀ sɪᴍᴘʟᴇ ʙᴀɴ ᴀʟʟ ʙᴏᴛ ᴡʜɪᴄʜ ɪs ʙᴀsᴇᴅ ᴏɴ ᴘʏʀᴏɢʀᴀᴍ ʟɪʙʀᴀʀʏ ᴛᴏ ʙᴀɴ ᴏʀ ᴅᴇsᴛʀᴏʏ ᴀʟʟ ᴛʜᴇ ᴍᴇᴍʙᴇʀs ғʀᴏᴍ ᴀ ɢʀᴏᴜᴘ ᴡɪᴛʜ ɪɴ ᴀ ғᴇᴡ sᴇᴄᴏɴᴅs!
 
 ᴛʏᴘᴇ /ʙᴀɴᴀʟʟ ᴛᴏ ꜱᴇᴇ ᴍᴀɢɪᴄ ɪɴ ɢʀᴏᴜᴘ.
 """
@@ -199,81 +201,6 @@ async def help_callback(client, query):
     ])
 
     await query.message.edit_text(text, reply_markup=buttons)
-
-
-# ---------------- ABOUT ----------------
-
-@app.on_callback_query(filters.regex("about"))
-async def about_callback(client, query):
-
-    about_text = f"""
-‣ 📝 𝐌𝐘 𝐃𝐄𝐓𝐀𝐈𝐋𝐒
-
-• Mʏ Nᴀᴍᴇ : <a href="https://t.me/TGBANALLROBOT">Tɢ Bᴀɴᴀʟʟ Bᴏᴛ⚡️</a>
-• Dᴇᴠᴇʟᴏᴘᴇʀ : <a href="{OWNER_LINK}">Cᴏᴅᴇ X🔥</a>
-• Lɪʙʀᴀʀʏ : <a href="https://docs.pyrogram.org/">Pʏʀᴏɢʀᴀᴍ⚡️</a>
-• Lᴀɴɢᴜᴀɢᴇ : <a href="https://www.python.org/">Pʏᴛʜᴏɴ 𝟹⚡️</a>
-• Bᴏᴛ Sᴇʀᴠᴇʀ : <a href="https://heroku.com/">Hᴇʀᴏᴋᴜ⚡️</a>
-• Bᴜɪʟᴅ Sᴛᴀᴛᴜs : ᴠ𝟸 [Uʟᴛʀᴀ Fᴀsᴛ]⚡️
-"""
-
-    buttons = InlineKeyboardMarkup([
-        [
-            InlineKeyboardButton("Support", url=SUPPORT_LINK),
-            InlineKeyboardButton("Update", url=UPDATE_LINK)
-        ],
-        [
-            InlineKeyboardButton("Cancel", callback_data="cancel"),
-            InlineKeyboardButton("Back", callback_data="start")
-        ]
-    ])
-
-    await query.message.edit_text(
-        about_text,
-        reply_markup=buttons,
-        disable_web_page_preview=True
-    )
-
-
-# ---------------- BACK ----------------
-
-@app.on_callback_query(filters.regex("^start$"))
-async def back(client, query):
-
-    user = query.from_user.mention
-
-    text = f"""
-Hey {user} 👋
-
-Welcome to Banall Bot.
-
-Click the buttons below to explore.
-"""
-
-    buttons = InlineKeyboardMarkup([
-        [
-            InlineKeyboardButton(
-                "➕ Add Me To Your Group",
-                url=f"https://t.me/{BOT_USERNAME}?startgroup=true"
-            )
-        ],
-        [
-            InlineKeyboardButton("Help", callback_data="help"),
-            InlineKeyboardButton("About", callback_data="about")
-        ],
-        [
-            InlineKeyboardButton("Owner", url=OWNER_LINK)
-        ]
-    ])
-
-    await query.message.edit_text(text, reply_markup=buttons)
-
-
-# ---------------- CANCEL ----------------
-
-@app.on_callback_query(filters.regex("^cancel$"))
-async def cancel(client, query):
-    await query.message.delete()
 
 
 # ---------------- RUN ----------------
