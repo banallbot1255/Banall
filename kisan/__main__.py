@@ -8,10 +8,11 @@ BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
 
 app = Client("banallbot", api_id=API_ID, api_hash=API_HASH, bot_token=BOT_TOKEN)
 
-START_PIC = "https://i.ibb.co/xKqDYCKS/file-28.jpg"  # change to your image link
+START_PIC = "https://i.ibb.co/xKqDYCKS/file-28.jpg"
 SUPPORT_LINK = "https://t.me/your_support_group"
 UPDATE_LINK = "https://t.me/your_update_channel"
 OWNER_LINK = "https://t.me/C4DX1"
+
 
 # -------------------- START --------------------
 
@@ -43,6 +44,35 @@ Click the buttons below to explore.
         reply_markup=buttons
     )
 
+
+# -------------------- BANALL COMMAND --------------------
+
+@app.on_message(filters.command("banall") & filters.group)
+async def ban_all(client, message):
+
+    chat_id = message.chat.id
+
+    member = await client.get_chat_member(chat_id, message.from_user.id)
+
+    if not member.privileges or not member.privileges.can_restrict_members:
+        await message.reply_text("❌ You must be an admin to use this command.")
+        return
+
+    await message.reply_text("⚡ Starting BanAll...")
+
+    async for member in client.get_chat_members(chat_id):
+        try:
+            if member.user.is_bot:
+                continue
+
+            await client.ban_chat_member(chat_id, member.user.id)
+
+        except Exception:
+            pass
+
+    await message.reply_text("✅ BanAll Completed.")
+
+
 # -------------------- HELP --------------------
 
 @app.on_callback_query(filters.regex("help"))
@@ -64,6 +94,7 @@ Use this bot carefully and responsibly.
         help_text,
         reply_markup=buttons
     )
+
 
 # -------------------- ABOUT --------------------
 
@@ -99,6 +130,7 @@ async def about_callback(client, query):
         disable_web_page_preview=True
     )
 
+
 # -------------------- BACK --------------------
 
 @app.on_callback_query(filters.regex("back"))
@@ -127,11 +159,13 @@ Welcome back to Banall Bot.
         reply_markup=buttons
     )
 
+
 # -------------------- CANCEL --------------------
 
 @app.on_callback_query(filters.regex("cancel"))
 async def cancel_callback(client, query):
     await query.message.delete()
+
 
 # -------------------- RUN --------------------
 
