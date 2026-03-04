@@ -48,7 +48,7 @@ async def check_join(client, user_id):
     return False
 
 
-# ---------------- AUTO INVITE LINK --------------
+# ---------------- AUTO PRIVATE INVITE LINK ----------------
 
 async def get_invite_link(client):
 
@@ -56,21 +56,15 @@ async def get_invite_link(client):
 
         chat = await client.get_chat(FORCE_CHANNEL)
 
-        # PUBLIC CHANNEL
-        if chat.username:
-            return f"https://t.me/{chat.username}"
-
-        # PRIVATE CHANNEL
-        if chat.invite_link:
-            return chat.invite_link
-
-        # NEW INVITE CREATE
+        # ALWAYS generate private invite link
         invite = await client.export_chat_invite_link(chat.id)
 
         return invite
 
     except Exception as e:
+
         logging.error(f"Invite link error: {e}")
+
         return "https://t.me"
 
 
@@ -206,3 +200,4 @@ async def help_callback(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
