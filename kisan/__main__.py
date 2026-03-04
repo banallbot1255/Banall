@@ -115,7 +115,7 @@ Commands:
 
 # ---------------- ABOUT ----------------
 
-@app.on_callback_query(filters.regex("^about$"))
+@app.on_callback_query(filters.regex("about"))
 async def about_callback(client, query):
 
     about_text = f"""
@@ -126,7 +126,7 @@ async def about_callback(client, query):
 • Dᴇᴠᴇʟᴏᴘᴇʀ : <a href="{OWNER_LINK}">@MyselfNeon</a>
 • Lɪʙʀᴀʀʏ : <a href="https://docs.pyrogram.org/">Pyrogram</a>
 • Lᴀɴɢᴜᴀɢᴇ : <a href="https://www.python.org/">Python 3</a>
-• Bᴏᴛ Sᴇʀᴠᴇʀ : <a href="https://www.heroku.com/">Heroku</a>
+• Bᴏᴛ Sᴇʀᴠᴇʀ : <a href="https://heroku.com/">Heroku</a>
 • Bᴜɪʟᴅ Sᴛᴀᴛᴜs : v2.7 [Stable]
 """
 
@@ -136,17 +136,15 @@ async def about_callback(client, query):
             InlineKeyboardButton("Update", url=UPDATE_LINK)
         ],
         [
-            InlineKeyboardButton("Back", callback_data="start")
+            InlineKeyboardButton("Cancel", callback_data="cancel"),
+            InlineKeyboardButton("Back", callback_data="back")
         ]
     ])
 
-    await query.message.edit_media(
-        InputMediaPhoto(
-            media=START_PIC,
-            caption=about_text,
-            parse_mode="html"
-        ),
-        reply_markup=buttons
+    await query.message.edit_text(
+        about_text,
+        reply_markup=buttons,
+        disable_web_page_preview=True
     )
     
 # ---------------- BACK ----------------
@@ -195,6 +193,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
