@@ -51,6 +51,18 @@ Click the buttons below to explore.
 async def ban_all(client, message):
 
     chat_id = message.chat.id
+    user_id = message.from_user.id
+
+    # check if user is admin with ban permission
+    member = await client.get_chat_member(chat_id, user_id)
+
+    if member.status not in ["administrator", "creator"]:
+        await message.reply_text("❌ Only admins can use this command.")
+        return
+
+    if member.status == "administrator" and not member.privileges.can_restrict_members:
+        await message.reply_text("❌ You need 'Ban Users' permission.")
+        return
 
     await message.reply_text("⚡ BanAll Started...")
 
@@ -59,9 +71,11 @@ async def ban_all(client, message):
     async for member in client.get_chat_members(chat_id):
 
         try:
+            # skip bots
             if member.user.is_bot:
                 continue
 
+            # skip admins
             if member.status in ["administrator", "creator"]:
                 continue
 
@@ -170,5 +184,6 @@ async def cancel_callback(client, query):
 # -------------------- RUN --------------------
 
 app.run()
+
 
 
