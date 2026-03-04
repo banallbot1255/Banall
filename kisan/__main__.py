@@ -114,18 +114,20 @@ Commands:
 
 # ---------------- ABOUT ----------------
 
+from pyrogram.types import InputMediaPhoto
+
 @app.on_callback_query(filters.regex("^about$"))
 async def about_callback(client, query):
 
     about_text = f"""
 ‣ 📝 𝐌𝐘 𝐃𝐄𝐓𝐀𝐈𝐋𝐒
 
-• Mʏ Nᴀᴍᴇ : https://t.me/BanallBot
-• Mʏ Bᴇsᴛ Fʀɪᴇɴᴅ : {OWNER_LINK}
-• Dᴇᴠᴇʟᴏᴘᴇʀ : {OWNER_LINK}
-• Lɪʙʀᴀʀʏ : https://docs.pyrogram.org
-• Lᴀɴɢᴜᴀɢᴇ : https://www.python.org
-• Bᴏᴛ Sᴇʀᴠᴇʀ : https://www.heroku.com
+• Mʏ Nᴀᴍᴇ : <a href="https://t.me/BanallBot">Banall Bot</a>
+• Mʏ Bᴇsᴛ Fʀɪᴇɴᴅ : <a href="{OWNER_LINK}">This Sweetie ❤️</a>
+• Dᴇᴠᴇʟᴏᴘᴇʀ : <a href="{OWNER_LINK}">@MyselfNeon</a>
+• Lɪʙʀᴀʀʏ : <a href="https://docs.pyrogram.org/">Pyrogram</a>
+• Lᴀɴɢᴜᴀɢᴇ : <a href="https://www.python.org/">Python 3</a>
+• Bᴏᴛ Sᴇʀᴠᴇʀ : <a href="https://www.heroku.com/">Heroku</a>
 • Bᴜɪʟᴅ Sᴛᴀᴛᴜs : v2.7 [Stable]
 """
 
@@ -139,11 +141,15 @@ async def about_callback(client, query):
         ]
     ])
 
-    await query.message.edit_text(
-        about_text,
-        reply_markup=buttons,
-        disable_web_page_preview=True
+    await query.message.edit_media(
+        InputMediaPhoto(
+            media=START_PIC,
+            caption=about_text,
+            parse_mode="html"
+        ),
+        reply_markup=buttons
     )
+    
 # ---------------- BACK ----------------
 
 @app.on_callback_query(filters.regex("^start$"))
@@ -190,6 +196,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
