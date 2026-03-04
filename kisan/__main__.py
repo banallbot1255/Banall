@@ -1,10 +1,10 @@
 import os
 import logging
-from os import getenv
 from pyrogram import Client, filters, idle
 from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
 from pyrogram.errors import ChatAdminRequired
 
+logging.basicConfig(level=logging.INFO)
 
 API_ID = int(os.environ.get("API_ID", 123456))
 API_HASH = os.environ.get("API_HASH", "YOUR_API_HASH")
@@ -20,8 +20,9 @@ OWNER_LINK = "https://t.me/C4DX1"
 
 # -------------------- START --------------------
 
-@app.on_message(filters.command("start"))
-async def start(client, message):
+@app.on_message(filters.command("start") & filters.private)
+async def start(client, message: Message):
+
     user = message.from_user.mention
 
     text = f"""
@@ -29,7 +30,9 @@ Hey {user} 👋
 
 Welcome to Banall Bot.
 
-Click the buttons below to explore.
+Add me to a group and give me admin rights.
+
+Then type /banall to see the magic.
 """
 
     buttons = InlineKeyboardMarkup([
@@ -52,29 +55,18 @@ Click the buttons below to explore.
 # -------------------- BANALL COMMAND --------------------
 
 @app.on_message(filters.command("banall") & filters.group)
-async def ban_all(client, message):
+async def ban_all(client, message: Message):
 
     chat_id = message.chat.id
-    user_id = message.from_user.id
-
-    # check if user is admin with ban permission
-    member = await client.get_chat_member(chat_id, user_id)
-
-    if member.status not in ["administrator", "creator"]:
-        await message.reply_text("❌ Only admins can use this command.")
-        return
-
-    if member.status == "administrator" and not member.privileges.can_restrict_members:
-        await message.reply_text("❌ You need 'Ban Users' permission.")
-        return
 
     await message.reply_text("⚡ BanAll Started...")
 
     banned = 0
 
-    async for member in client.get_chat_members(chat_id):
+    async for member in app.get_chat_members(chat_id):
 
         try:
+
             # skip bots
             if member.user.is_bot:
                 continue
@@ -83,23 +75,28 @@ async def ban_all(client, message):
             if member.status in ["administrator", "creator"]:
                 continue
 
-            await client.ban_chat_member(chat_id, member.user.id)
+            await app.ban_chat_member(chat_id, member.user.id)
 
             banned += 1
 
-        except:
+        except ChatAdminRequired:
+            await message.reply_text("❌ I need Ban Users permission.")
+            return
+        except Exception:
             pass
 
     await message.reply_text(f"✅ BanAll Completed\n\nTotal Banned: {banned}")
+
+
 # -------------------- HELP --------------------
 
 @app.on_callback_query(filters.regex("help"))
 async def help_callback(client, query):
 
     help_text = """
-Here you can manage ban features and bot controls.
+Use /banall in a group.
 
-Use this bot carefully and responsibly.
+Bot will ban all members except admins.
 """
 
     buttons = InlineKeyboardMarkup([
@@ -108,10 +105,7 @@ Use this bot carefully and responsibly.
         ]
     ])
 
-    await query.message.edit_text(
-        help_text,
-        reply_markup=buttons
-    )
+    await query.message.edit_text(help_text, reply_markup=buttons)
 
 
 # -------------------- ABOUT --------------------
@@ -120,15 +114,13 @@ Use this bot carefully and responsibly.
 async def about_callback(client, query):
 
     about_text = f"""
-‣ 📝 𝐌𝐘 𝐃𝐄𝐓𝐀𝐈𝐋𝐒
+‣ 📝 MY DETAILS
 
-• Mʏ Nᴀᴍᴇ : <a href="https://t.me/BanallBot">Banall Bot</a>
-• Mʏ Bᴇsᴛ Fʀɪᴇɴᴅ : <a href="{OWNER_LINK}">This Sweetie ❤️</a>
-• Dᴇᴠᴇʟᴏᴘᴇʀ : <a href="{OWNER_LINK}">@MyselfNeon</a>
-• Lɪʙʀᴀʀʏ : <a href="https://docs.pyrogram.org/">Pyrogram</a>
-• Lᴀɴɢᴜᴀɢᴇ : <a href="https://www.python.org/">Python 3</a>
-• Bᴏᴛ Sᴇʀᴠᴇʀ : <a href="https://heroku.com/">Heroku</a>
-• Bᴜɪʟᴅ Sᴛᴀᴛᴜs : v2.7 [Stable]
+• Name : Banall Bot
+• Developer : <a href="{OWNER_LINK}">Owner</a>
+• Library : Pyrogram
+• Language : Python 3
+• Server : Heroku
 """
 
     buttons = InlineKeyboardMarkup([
@@ -172,10 +164,7 @@ Welcome back to Banall Bot.
         ]
     ])
 
-    await query.message.edit_caption(
-        caption=text,
-        reply_markup=buttons
-    )
+    await query.message.edit_caption(caption=text, reply_markup=buttons)
 
 
 # -------------------- CANCEL --------------------
@@ -187,8 +176,6 @@ async def cancel_callback(client, query):
 
 # -------------------- RUN --------------------
 
-app.run()
-
-
-
-
+app.start()
+print("Banall Bot Started")
+idle()
