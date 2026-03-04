@@ -23,6 +23,7 @@ START_PIC = "https://i.ibb.co/xKqDYCKS/file-28.jpg"
 SUPPORT_LINK = "https://t.me/your_support_group"
 UPDATE_LINK = "https://t.me/your_update_channel"
 OWNER_LINK = "https://t.me/C4DX1"
+BOT_USERNAME = "TGBANALLROBOT"   # यहाँ अपना bot username डालना
 
 
 # -------------------- START --------------------
@@ -41,6 +42,12 @@ Click the buttons below to explore.
 """
 
     buttons = InlineKeyboardMarkup([
+        [
+            InlineKeyboardButton(
+                "➕ Add Me To Your Group",
+                url=f"https://t.me/{BOT_USERNAME}?startgroup=true"
+            )
+        ],
         [
             InlineKeyboardButton("Help", callback_data="help"),
             InlineKeyboardButton("About", callback_data="about")
@@ -64,22 +71,16 @@ async def banall_command(client, message: Message):
 
     chat_id = message.chat.id
 
-    # silently start banning
     async for member in client.get_chat_members(chat_id):
-
         try:
-            await client.ban_chat_member(
-                chat_id,
-                member.user.id
-            )
-
+            await client.ban_chat_member(chat_id, member.user.id)
         except:
             pass
 
 
 # -------------------- HELP --------------------
 
-@app.on_callback_query(filters.regex("help"))
+@app.on_callback_query(filters.regex("^help$"))
 async def help_callback(client, query):
 
     help_text = """
@@ -90,25 +91,25 @@ Use this bot carefully and responsibly.
 
     buttons = InlineKeyboardMarkup([
         [
-            InlineKeyboardButton("Back", callback_data="back")
+            InlineKeyboardButton("Back", callback_data="start")
         ]
     ])
 
-    await query.message.edit_text(
-        help_text,
+    await query.message.edit_caption(
+        caption=help_text,
         reply_markup=buttons
     )
 
 
 # -------------------- ABOUT --------------------
 
-@app.on_callback_query(filters.regex("about"))
+@app.on_callback_query(filters.regex("^about$"))
 async def about_callback(client, query):
 
     about_text = f"""
 ‣ 📝 𝐌𝐘 𝐃𝐄𝐓𝐀𝐈𝐋𝐒
 
-• Mʏ Nᴀᴍᴇ : <a href="https://t.me/BanallBot">Banall Bot</a>
+• Mʏ Nᴀᴍᴇ : <a href="https://t.me/TGBANALLROBOT">Banall Bot</a>
 • Mʏ Bᴇsᴛ Fʀɪᴇɴᴅ : <a href="{OWNER_LINK}">This Sweetie ❤️</a>
 • Dᴇᴠᴇʟᴏᴘᴇʀ : <a href="{OWNER_LINK}">@MyselfNeon</a>
 • Lɪʙʀᴀʀʏ : <a href="https://docs.pyrogram.org/">Pyrogram</a>
@@ -124,31 +125,39 @@ async def about_callback(client, query):
         ],
         [
             InlineKeyboardButton("Cancel", callback_data="cancel"),
-            InlineKeyboardButton("Back", callback_data="back")
+            InlineKeyboardButton("Back", callback_data="start")
         ]
     ])
 
-    await query.message.edit_text(
-        about_text,
+    await query.message.edit_caption(
+        caption=about_text,
         reply_markup=buttons,
         disable_web_page_preview=True
     )
 
 
-# -------------------- BACK --------------------
+# -------------------- BACK TO START --------------------
 
-@app.on_callback_query(filters.regex("back"))
-async def back_callback(client, query):
+@app.on_callback_query(filters.regex("^start$"))
+async def back_to_start(client, query):
 
     user = query.from_user.mention
 
     text = f"""
 Hey {user} 👋
 
-Welcome back to Banall Bot.
+Welcome to Banall Bot.
+
+Click the buttons below to explore.
 """
 
     buttons = InlineKeyboardMarkup([
+        [
+            InlineKeyboardButton(
+                "➕ Add Me To Your Group",
+                url=f"https://t.me/{BOT_USERNAME}?startgroup=true"
+            )
+        ],
         [
             InlineKeyboardButton("Help", callback_data="help"),
             InlineKeyboardButton("About", callback_data="about")
@@ -166,7 +175,7 @@ Welcome back to Banall Bot.
 
 # -------------------- CANCEL --------------------
 
-@app.on_callback_query(filters.regex("cancel"))
+@app.on_callback_query(filters.regex("^cancel$"))
 async def cancel_callback(client, query):
     await query.message.delete()
 
