@@ -37,16 +37,35 @@ OWNER_LINK = "https://t.me/C4DX1"
 async def check_join(client, user_id):
 
     try:
-
         member = await client.get_chat_member(FORCE_CHANNEL, user_id)
 
         if member.status in ["member", "administrator", "creator"]:
             return True
 
-    except:
-        pass
+    except Exception as e:
+        logging.error(f"Join check error: {e}")
 
     return False
+
+
+# ---------------- GET INVITE LINK --------------
+
+async def get_invite_link(client):
+
+    try:
+        chat = await client.get_chat(FORCE_CHANNEL)
+
+        invite = chat.invite_link
+
+        if not invite:
+            invite = await client.export_chat_invite_link(FORCE_CHANNEL)
+
+        return invite
+
+    except Exception as e:
+        logging.error(f"Invite link error: {e}")
+        return "https://t.me/"
+
 
 # ---------------- START ----------------
 
@@ -59,7 +78,7 @@ async def start(client, message: Message):
 
     if not joined:
 
-        invite_link = await client.export_chat_invite_link(FORCE_CHANNEL)
+        invite_link = await get_invite_link(client)
 
         buttons = InlineKeyboardMarkup([
             [InlineKeyboardButton("Join Channel", url=invite_link)],
@@ -115,7 +134,7 @@ async def try_again(client, query):
 
     if not join:
 
-        invite = await client.export_chat_invite_link(FORCE_CHANNEL)
+        invite = await get_invite_link(client)
 
         buttons = InlineKeyboardMarkup([
             [InlineKeyboardButton("Join Channel", url=invite)],
@@ -163,7 +182,7 @@ async def banall(client, message: Message):
 async def help_callback(client, query):
 
     text = """
-ʜᴇʏ, ᴛʜɪs ɪs ᴀ sɪᴍᴘʟᴇ ʙᴀɴ ᴀʟʟ ʙᴏᴛ ᴡʜɪᴄʜ ɪs ʙᴀsᴇᴅ ᴏɴ ᴘʏʀᴏɢʀᴀᴍ ʟɪʙᴇʀᴀʀʏ ᴛᴏ ʙᴀɴ ᴏʀ ᴅᴇsᴛʀᴏʏ ᴀʟʟ ᴛʜᴇ ᴍᴇᴍʙᴇʀs ғʀᴏᴍ ᴀ ɢʀᴏᴜᴘ ᴡɪᴛʜ ɪɴ ᴀ ғᴇᴡ  sᴇᴄᴏɴᴅs!
+ʜᴇʏ, ᴛʜɪs ɪs ᴀ sɪᴍᴘʟᴇ ʙᴀɴ ᴀʟʟ ʙᴏᴛ ᴡʜɪᴄʜ ɪs ʙᴀsᴇᴅ ᴏɴ ᴘʏʀᴏɢʀᴀᴍ ʟɪʙᴇʀᴀʀʏ ᴛᴏ ʙᴀɴ ᴏʀ ᴅᴇsᴛʀᴏʏ ᴀʟʟ ᴛʜᴇ ᴍᴇᴍʙᴇʀs ғʀᴏᴍ ᴀ ɢʀᴏᴜᴘ ᴡɪᴛʜ ɪɴ ᴀ ғᴇᴡ sᴇᴄᴏɴᴅs!
 
 ᴛᴏ ᴄʜᴇᴄᴋ ᴍʏ ᴀʙɪʟɪᴛʏ ɢɪʙ me ғᴜʟʟ ᴘᴏᴡᴇʀs
 
@@ -212,7 +231,7 @@ async def about_callback(client, query):
         reply_markup=buttons,
         disable_web_page_preview=True
     )
-    
+
 
 # ---------------- BACK ----------------
 
@@ -261,6 +280,3 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
-
-
-
