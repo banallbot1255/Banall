@@ -15,8 +15,7 @@ API_HASH = os.environ.get("API_HASH", "YOUR_API_HASH")
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
 
 # CHANNEL USERNAME YA ID DONO CHALEGA
-FORCE_CHANNEL = os.environ.get("FORCE_CHANNEL", "-1003586220120")
-
+FORCE_CHANNEL = int(os.environ.get("FORCE_CHANNEL", -1003586220120))
 BOT_USERNAME = "TGBANALLROBOT"
 
 app = Client(
@@ -63,13 +62,7 @@ async def get_invite_link(client):
         if INVITE_LINK:
             return INVITE_LINK
 
-        chat = await client.get_chat(FORCE_CHANNEL)
-
-        if chat.invite_link:
-            INVITE_LINK = chat.invite_link
-            return INVITE_LINK
-
-        INVITE_LINK = await client.export_chat_invite_link(chat.id)
+        INVITE_LINK = await client.export_chat_invite_link(FORCE_CHANNEL)
 
         return INVITE_LINK
 
@@ -78,7 +71,7 @@ async def get_invite_link(client):
         logging.error(f"Invite link error: {e}")
 
         return "https://t.me"
-
+        
 # ---------------- START ----------------
 
 @app.on_message(filters.command("start"))
@@ -238,6 +231,7 @@ async def help_callback(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
