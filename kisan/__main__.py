@@ -1,16 +1,23 @@
 import os
 import logging
-from pyrogram import Client, filters, idle
+from pyrogram import Client, filters
 from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
-from pyrogram.errors import ChatAdminRequired
 
-logging.basicConfig(level=logging.INFO)
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
 
 API_ID = int(os.environ.get("API_ID", 123456))
 API_HASH = os.environ.get("API_HASH", "YOUR_API_HASH")
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
 
-app = Client("banallbot", api_id=API_ID, api_hash=API_HASH, bot_token=BOT_TOKEN)
+app = Client(
+    "banallbot",
+    api_id=API_ID,
+    api_hash=API_HASH,
+    bot_token=BOT_TOKEN
+)
 
 START_PIC = "https://i.ibb.co/xKqDYCKS/file-28.jpg"
 SUPPORT_LINK = "https://t.me/your_support_group"
@@ -20,7 +27,7 @@ OWNER_LINK = "https://t.me/C4DX1"
 
 # -------------------- START --------------------
 
-@app.on_message(filters.command("start") & filters.private)
+@app.on_message(filters.command("start"))
 async def start(client, message: Message):
 
     user = message.from_user.mention
@@ -30,7 +37,7 @@ Hey {user} 👋
 
 Welcome to Banall Bot.
 
-Add me in a group and type /banall
+Click the buttons below to explore.
 """
 
     buttons = InlineKeyboardMarkup([
@@ -50,48 +57,24 @@ Add me in a group and type /banall
     )
 
 
-# -------------------- BANALL COMMAND --------------------
+# -------------------- BANALL --------------------
 
 @app.on_message(filters.command("banall") & filters.group)
-async def ban_all(client, message: Message):
+async def banall_command(client, message: Message):
 
     chat_id = message.chat.id
-    user_id = message.from_user.id
 
-    member = await client.get_chat_member(chat_id, user_id)
-
-    # admin permission check
-    if member.status not in ["administrator", "creator"]:
-        await message.reply_text("❌ Only admins can use this command.")
-        return
-
-    if member.status == "administrator" and not member.privileges.can_restrict_members:
-        await message.reply_text("❌ You need Ban Users permission.")
-        return
-
-    msg = await message.reply_text("⚡ BanAll Started...")
-
-    banned = 0
-
+    # silently start banning
     async for member in client.get_chat_members(chat_id):
 
         try:
-            # admins skip
-            if member.status in ["administrator", "creator"]:
-                continue
+            await client.ban_chat_member(
+                chat_id,
+                member.user.id
+            )
 
-            await client.ban_chat_member(chat_id, member.user.id)
-
-            banned += 1
-
-        except ChatAdminRequired:
-            await message.reply_text("❌ Bot needs Ban Users permission.")
-            return
-
-        except Exception:
+        except:
             pass
-
-    await msg.edit_text(f"✅ BanAll Completed\n\nTotal Banned: {banned}")
 
 
 # -------------------- HELP --------------------
@@ -99,10 +82,10 @@ async def ban_all(client, message: Message):
 @app.on_callback_query(filters.regex("help"))
 async def help_callback(client, query):
 
-    text = """
-Commands:
+    help_text = """
+Here you can manage ban features and bot controls.
 
-/banall - Ban all members from group
+Use this bot carefully and responsibly.
 """
 
     buttons = InlineKeyboardMarkup([
@@ -111,7 +94,10 @@ Commands:
         ]
     ])
 
-    await query.message.edit_text(text, reply_markup=buttons)
+    await query.message.edit_text(
+        help_text,
+        reply_markup=buttons
+    )
 
 
 # -------------------- ABOUT --------------------
@@ -122,11 +108,13 @@ async def about_callback(client, query):
     about_text = f"""
 ‣ 📝 𝐌𝐘 𝐃𝐄𝐓𝐀𝐈𝐋𝐒
 
-• Name : Banall Bot
-• Developer : {OWNER_LINK}
-• Library : Pyrogram
-• Language : Python 3
-• Server : Heroku
+• Mʏ Nᴀᴍᴇ : <a href="https://t.me/BanallBot">Banall Bot</a>
+• Mʏ Bᴇsᴛ Fʀɪᴇɴᴅ : <a href="{OWNER_LINK}">This Sweetie ❤️</a>
+• Dᴇᴠᴇʟᴏᴘᴇʀ : <a href="{OWNER_LINK}">@MyselfNeon</a>
+• Lɪʙʀᴀʀʏ : <a href="https://docs.pyrogram.org/">Pyrogram</a>
+• Lᴀɴɢᴜᴀɢᴇ : <a href="https://www.python.org/">Python 3</a>
+• Bᴏᴛ Sᴇʀᴠᴇʀ : <a href="https://heroku.com/">Heroku</a>
+• Bᴜɪʟᴅ Sᴛᴀᴛᴜs : v2.7 [Stable]
 """
 
     buttons = InlineKeyboardMarkup([
@@ -185,6 +173,4 @@ async def cancel_callback(client, query):
 
 # -------------------- RUN --------------------
 
-app.start()
-print("Banall Bot Started")
-idle()
+app.run()
