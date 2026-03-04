@@ -15,7 +15,7 @@ API_HASH = os.environ.get("API_HASH", "YOUR_API_HASH")
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
 
 # FORCE JOIN CHANNEL ID
-FORCE_CHANNEL = int(os.environ.get("FORCE_CHANNEL", ""))
+FORCE_CHANNEL = int(os.environ.get("FORCE_CHANNEL", ))
 
 BOT_USERNAME = "TGBANALLROBOT"
 
@@ -32,24 +32,21 @@ UPDATE_LINK = "https://t.me/your_update_channel"
 OWNER_LINK = "https://t.me/C4DX1"
 
 
-# ---------------- FORCE JOIN CHECK ----------------
+# ---------------- FORCE JOIN CHECK --------------
 
 async def check_join(client, user_id):
 
-    if FORCE_CHANNEL == 0:
-        return True
-
     try:
+
         member = await client.get_chat_member(FORCE_CHANNEL, user_id)
 
         if member.status in ["member", "administrator", "creator"]:
             return True
 
     except:
-        return False
+        pass
 
     return False
-
 
 # ---------------- START ----------------
 
@@ -57,14 +54,15 @@ async def check_join(client, user_id):
 async def start(client, message: Message):
 
     user_id = message.from_user.id
-    join = await check_join(client, user_id)
 
-    if not join:
+    joined = await check_join(client, user_id)
 
-        invite = await client.export_chat_invite_link(FORCE_CHANNEL)
+    if not joined:
+
+        invite_link = await client.export_chat_invite_link(FORCE_CHANNEL)
 
         buttons = InlineKeyboardMarkup([
-            [InlineKeyboardButton("Join Channel", url=invite)],
+            [InlineKeyboardButton("Join Channel", url=invite_link)],
             [InlineKeyboardButton("Try Again", callback_data="tryagain")]
         ])
 
@@ -263,4 +261,5 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
