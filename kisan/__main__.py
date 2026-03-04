@@ -27,6 +27,8 @@ app = Client(
 )
 
 START_PIC = "https://i.ibb.co/xKqDYCKS/file-28.jpg"
+# invite link cache
+INVITE_LINK = None
 SUPPORT_LINK = "https://t.me/your_support_group"
 UPDATE_LINK = "https://t.me/your_update_channel"
 OWNER_LINK = "https://t.me/C4DX1"
@@ -50,23 +52,32 @@ async def check_join(client, user_id):
 
 # ---------------- AUTO PRIVATE INVITE LINK ----------------
 
+INVITE_LINK = None
+
 async def get_invite_link(client):
+
+    global INVITE_LINK
 
     try:
 
+        if INVITE_LINK:
+            return INVITE_LINK
+
         chat = await client.get_chat(FORCE_CHANNEL)
 
-        # ALWAYS generate private invite link
-        invite = await client.export_chat_invite_link(chat.id)
+        if chat.invite_link:
+            INVITE_LINK = chat.invite_link
+            return INVITE_LINK
 
-        return invite
+        INVITE_LINK = await client.export_chat_invite_link(chat.id)
+
+        return INVITE_LINK
 
     except Exception as e:
 
         logging.error(f"Invite link error: {e}")
 
         return "https://t.me"
-
 
 # ---------------- START ----------------
 
@@ -134,25 +145,52 @@ async def try_again(client, query):
 
     joined = await check_join(client, user_id)
 
-    if not joined:
+    if joined:
 
-        invite = await get_invite_link(client)
+        user = query.from_user.mention
+
+        text = f"""
+Hey {user} 👋
+
+Welcome to Banall Bot.
+
+Click the buttons below to explore.
+"""
 
         buttons = InlineKeyboardMarkup([
-            [InlineKeyboardButton("Join Channel", url=invite)],
-            [InlineKeyboardButton("Try Again", callback_data="tryagain")]
+            [
+                InlineKeyboardButton(
+                    "➕ Add Me To Your Group",
+                    url=f"https://t.me/{BOT_USERNAME}?startgroup=true"
+                )
+            ],
+            [
+                InlineKeyboardButton("Help", callback_data="help"),
+                InlineKeyboardButton("About", callback_data="about")
+            ],
+            [
+                InlineKeyboardButton("Owner", url=OWNER_LINK)
+            ]
         ])
 
-        await query.message.edit_text(
-            "❌ Abhi bhi channel join nahi kiya.",
+        await query.message.edit_caption(
+            caption=text,
             reply_markup=buttons
         )
+
         return
 
-    await query.message.delete()
+    invite = await get_invite_link(client)
 
-    await start(client, query.message)
+    buttons = InlineKeyboardMarkup([
+        [InlineKeyboardButton("Join Channel", url=invite)],
+        [InlineKeyboardButton("Try Again", callback_data="tryagain")]
+    ])
 
+    await query.message.edit_text(
+        "❌ Pehle channel join karo.",
+        reply_markup=buttons
+    )
 
 # ---------------- ULTRA FAST BANALL ----------------
 
@@ -200,5 +238,6 @@ async def help_callback(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
