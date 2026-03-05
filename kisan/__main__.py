@@ -29,9 +29,9 @@ app = Client(
     plugins=dict(root="plugins")
 )
 
-START_PIC = "https://i.ibb.co/xKqDYCKS/file-28.jpg"
-SUPPORT_LINK = "https://t.me/your_support_group"
-UPDATE_LINK = "https://t.me/your_update_channel"
+START_PIC = "https://i.ibb.co/pvTqRmgy/file-83.jpg"
+SUPPORT_LINK = "https://t.me/TGBOTSNETWORKCHATS"
+UPDATE_LINK = "https://t.me/TGBOTSNETWORK"
 OWNER_LINK = "https://t.me/C4DX1"
 
 INVITE_LINK = None
@@ -229,9 +229,11 @@ async def banall(client, message: Message):
 async def help_callback(client, query):
 
     text = """
-ʜᴇʏ, ᴛʜɪs ɪs ᴀ sɪᴍᴘʟᴇ ʙᴀɴ ᴀʟʟ ʙᴏᴛ.
+ʜᴇʏ, ᴛʜɪs ɪs ᴀ sɪᴍᴘʟᴇ ʙᴀɴ ᴀʟʟ ʙᴏᴛ ᴡʜɪᴄʜ ɪs ʙᴀsᴇᴅ ᴏɴ ᴘʏʀᴏɢʀᴀᴍ ʟɪʙᴇʀᴀʀʏ ᴛᴏ ʙᴀɴ ᴏʀ ᴅᴇsᴛʀᴏʏ ᴀʟʟ ᴛʜᴇ ᴍᴇᴍʙᴇʀs ғʀᴏᴍ ᴀ ɢʀᴏᴜᴘ ᴡɪᴛʜ ɪɴ ᴀ ғᴇᴡ  sᴇᴄᴏɴᴅs!
 
-ᴛʏᴘᴇ /ʙᴀɴᴀʟʟ ᴛᴏ ᴜꜱᴇ ᴛʜᴇ ʙᴏᴛ.
+ᴛᴏ ᴄʜᴇᴄᴋ ᴍʏ ᴀʙɪʟɪᴛʏ ɢɪʙ me ғᴜʟʟ ᴘᴏᴡᴇʀs
+
+ᴛʏᴘᴇ /ʙᴀɴᴀʟʟ ᴛᴏ ꜱᴇᴇ ᴍᴀɢɪᴄ ɪɴ ɢʀᴏᴜᴘ.
 """
 
     buttons = InlineKeyboardMarkup([
@@ -320,6 +322,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
