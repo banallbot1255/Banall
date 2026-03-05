@@ -12,6 +12,8 @@ logging.basicConfig(
 API_ID = int(os.environ.get("API_ID", 123456))
 API_HASH = os.environ.get("API_HASH", "YOUR_API_HASH")
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
+MONGO_URI = os.environ.get("MONGO_URI", "mongodb+srv://user:pass@cluster.mongodb.net")
+ADMIN_ID = int(os.environ.get("ADMIN_ID", "123456789"))
 
 # force channel id or username
 FORCE_CHANNEL = os.environ.get("FORCE_CHANNEL", "-1003855094263")
@@ -315,6 +317,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
