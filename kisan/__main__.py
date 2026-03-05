@@ -84,6 +84,7 @@ async def get_invite_link(client):
 
 @app.on_message(filters.command("start"))
 async def start(client, message: Message):
+    await add_user(message.from_user.id)
     user_id = message.from_user.id
 
     joined = await check_join(client, user_id)
@@ -318,6 +319,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
