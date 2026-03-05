@@ -26,6 +26,8 @@ app = Client(
 )
 
 START_PIC = "https://i.ibb.co/xKqDYCKS/file-28.jpg"
+SUPPORT_LINK = "https://t.me/your_support_group"
+UPDATE_LINK = "https://t.me/your_update_channel"
 OWNER_LINK = "https://t.me/C4DX1"
 
 INVITE_LINK = None
@@ -315,6 +317,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
