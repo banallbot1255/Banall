@@ -33,7 +33,7 @@ START_PIC = "https://i.ibb.co/pvTqRmgy/file-83.jpg"
 SUPPORT_LINK = "https://t.me/TGBOTSNETWORKCHATS"
 UPDATE_LINK = "https://t.me/TGBOTSNETWORK"
 OWNER_LINK = "https://t.me/C4DX1"
-START_STICKER = "CAACAgUAAxkBAAIwrmmpS9-gT0PT-M_khLRcVAObjoGAAAK6FgACX61JVoH3VBctAYt0HgQ"
+START_STICKER = "CAACAgUAAxkBAAIxQGmpYW07hDvJvobY9wABfPQmGxdThgACig8AAjAJ8VQNeZEokePSmB4E"
 
 INVITE_LINK = None
 
@@ -337,6 +337,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
