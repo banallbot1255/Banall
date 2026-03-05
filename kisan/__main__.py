@@ -25,7 +25,8 @@ app = Client(
     "banallbot",
     api_id=API_ID,
     api_hash=API_HASH,
-    bot_token=BOT_TOKEN
+    bot_token=BOT_TOKEN,
+    plugins=dict(root="plugins")
 )
 
 START_PIC = "https://i.ibb.co/xKqDYCKS/file-28.jpg"
@@ -319,6 +320,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
