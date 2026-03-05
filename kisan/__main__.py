@@ -154,15 +154,14 @@ async def try_again(client, query):
 
     if joined:
 # send animated sticker
-sticker = await client.send_sticker(
-    chat_id=query.message.chat.id,
-    sticker=START_STICKER
-)
+        sticker = await client.send_sticker(
+            chat_id=query.message.chat.id,
+            sticker=START_STICKER
+        )
 
-await asyncio.sleep(2)
-
-await sticker.delete()
-
+        await asyncio.sleep(2)
+        await sticker.delete()
+        
         user = query.from_user.mention
 
         text = f"""
@@ -337,6 +336,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
