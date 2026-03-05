@@ -13,6 +13,7 @@ API_ID = int(os.environ.get("API_ID", 123456))
 API_HASH = os.environ.get("API_HASH", "YOUR_API_HASH")
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
 
+# force channel id or username
 FORCE_CHANNEL = os.environ.get("FORCE_CHANNEL", "-1003586220120")
 
 BOT_USERNAME = "TGBANALLROBOT"
@@ -27,7 +28,6 @@ app = Client(
 START_PIC = "https://i.ibb.co/xKqDYCKS/file-28.jpg"
 OWNER_LINK = "https://t.me/C4DX1"
 
-# invite link cache
 INVITE_LINK = None
 
 
@@ -46,7 +46,8 @@ async def check_join(client, user_id):
 
     return False
 
-# ---------------- GET PRIVATE INVITE LINK ----------------
+
+# ---------------- INVITE LINK GENERATOR ----------------
 
 async def get_invite_link(client):
 
@@ -65,10 +66,6 @@ async def get_invite_link(client):
             return INVITE_LINK
 
         # private channel
-        if chat.invite_link:
-            INVITE_LINK = chat.invite_link
-            return INVITE_LINK
-
         INVITE_LINK = await client.export_chat_invite_link(FORCE_CHANNEL)
 
         return INVITE_LINK
@@ -77,6 +74,7 @@ async def get_invite_link(client):
 
         logging.error(f"Invite link error: {e}")
         return "https://t.me"
+
 
 # ---------------- START ----------------
 
@@ -92,8 +90,8 @@ async def start(client, message: Message):
         invite_link = await get_invite_link(client)
 
         buttons = InlineKeyboardMarkup([
-            [InlineKeyboardButton("Join Channel", url=invite_link)],
-            [InlineKeyboardButton("Try Again", callback_data="tryagain")]
+            [InlineKeyboardButton("🔔 Join Channel", url=invite_link)],
+            [InlineKeyboardButton("✅ Try Again", callback_data="tryagain")]
         ])
 
         await message.reply_text(
@@ -172,27 +170,31 @@ Click the buttons below to explore.
             ]
         ])
 
-        await query.message.edit_media(
-            media=InputMediaPhoto(
-                START_PIC,
-                caption=text
-            ),
-            reply_markup=buttons
-        )
+        try:
+            await query.message.edit_media(
+                media=InputMediaPhoto(
+                    START_PIC,
+                    caption=text
+                ),
+                reply_markup=buttons
+            )
+        except:
+            await query.message.edit_text(text, reply_markup=buttons)
 
     else:
 
         invite = await get_invite_link(client)
 
         buttons = InlineKeyboardMarkup([
-            [InlineKeyboardButton("Join Channel", url=invite)],
-            [InlineKeyboardButton("Try Again", callback_data="tryagain")]
+            [InlineKeyboardButton("🔔 Join Channel", url=invite)],
+            [InlineKeyboardButton("✅ Try Again", callback_data="tryagain")]
         ])
 
         await query.message.edit_text(
             "❌ Pehle channel join karo.",
             reply_markup=buttons
         )
+
 
 # ---------------- BANALL ----------------
 
@@ -240,5 +242,3 @@ async def help_callback(client, query):
 # ---------------- RUN ----------------
 
 app.run()
-
-
