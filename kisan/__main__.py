@@ -33,6 +33,7 @@ START_PIC = "https://i.ibb.co/pvTqRmgy/file-83.jpg"
 SUPPORT_LINK = "https://t.me/TGBOTSNETWORKCHATS"
 UPDATE_LINK = "https://t.me/TGBOTSNETWORK"
 OWNER_LINK = "https://t.me/C4DX1"
+START_STICKER = "CAACAgUAAxkBAAEBexampleStickerID"
 
 INVITE_LINK = None
 
@@ -107,7 +108,12 @@ async def start(client, message: Message):
 
     user = message.from_user.mention
 
-    text = f"""
+# send animated sticker
+sticker = await message.reply_sticker(START_STICKER)
+await asyncio.sleep(2)
+await sticker.delete()
+
+text = f"""
 Hey {user} 👋
 
 Welcome to Banall Bot.
@@ -147,6 +153,15 @@ async def try_again(client, query):
     joined = await check_join(client, user_id)
 
     if joined:
+# send animated sticker
+sticker = await client.send_sticker(
+    chat_id=query.message.chat.id,
+    sticker=START_STICKER
+)
+
+await asyncio.sleep(2)
+
+await sticker.delete()
 
         user = query.from_user.mention
 
@@ -322,6 +337,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
