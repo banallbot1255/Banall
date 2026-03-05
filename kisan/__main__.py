@@ -118,16 +118,16 @@ Click the buttons below to explore.
     buttons = InlineKeyboardMarkup([
         [
             InlineKeyboardButton(
-                "➕ Add Me To Your Group",
+                "➕Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ",
                 url=f"https://t.me/{BOT_USERNAME}?startgroup=true"
             )
         ],
         [
-            InlineKeyboardButton("Help", callback_data="help"),
-            InlineKeyboardButton("About", callback_data="about")
+            InlineKeyboardButton("⚡️Hᴇʟᴘ", callback_data="help"),
+            InlineKeyboardButton("🔥Aʙᴏᴜᴛ", callback_data="about")
         ],
         [
-            InlineKeyboardButton("Owner", url=OWNER_LINK)
+            InlineKeyboardButton("⚡️Oᴡɴᴇʀ⚡️", url=OWNER_LINK)
         ]
     ])
 
@@ -161,16 +161,16 @@ Click the buttons below to explore.
         buttons = InlineKeyboardMarkup([
             [
                 InlineKeyboardButton(
-                    "➕ Add Me To Your Group",
+                    "➕Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ",
                     url=f"https://t.me/{BOT_USERNAME}?startgroup=true"
                 )
             ],
             [
-                InlineKeyboardButton("Help", callback_data="help"),
-                InlineKeyboardButton("About", callback_data="about")
+                InlineKeyboardButton("⚡️Hᴇʟᴘ", callback_data="help"),
+                InlineKeyboardButton("🔥Aʙᴏᴜᴛ", callback_data="about")
             ],
             [
-                InlineKeyboardButton("Owner", url=OWNER_LINK)
+                InlineKeyboardButton("⚡️Oᴡɴᴇʀ⚡️", url=OWNER_LINK)
             ]
         ])
 
@@ -235,7 +235,7 @@ async def help_callback(client, query):
 """
 
     buttons = InlineKeyboardMarkup([
-        [InlineKeyboardButton("Back", callback_data="start")]
+        [InlineKeyboardButton("⬅️Bᴀᴄᴋ", callback_data="start")]
     ])
 
     await query.message.edit_text(text, reply_markup=buttons)
@@ -260,12 +260,12 @@ async def about_callback(client, query):
 
     buttons = InlineKeyboardMarkup([
         [
-            InlineKeyboardButton("Support", url=SUPPORT_LINK),
-            InlineKeyboardButton("Update", url=UPDATE_LINK)
+            InlineKeyboardButton("⚡️Sᴜᴘᴘᴏʀᴛ Gʀᴏᴜᴘ", url=SUPPORT_LINK),
+            InlineKeyboardButton("🔥Uᴘᴅᴀᴛᴇ Cʜᴀɴɴᴇʟ", url=UPDATE_LINK)
         ],
         [
-            InlineKeyboardButton("Cancel", callback_data="cancel"),
-            InlineKeyboardButton("Back", callback_data="start")
+            InlineKeyboardButton("❌Cᴀɴᴄᴇʟ", callback_data="cancel"),
+            InlineKeyboardButton("⬅️Bᴀᴄᴋ", callback_data="start")
         ]
     ])
 
@@ -298,11 +298,11 @@ Click the buttons below to explore.
             )
         ],
         [
-            InlineKeyboardButton("Help", callback_data="help"),
-            InlineKeyboardButton("About", callback_data="about")
+            InlineKeyboardButton("⚡️Hᴇʟᴘ", callback_data="help"),
+            InlineKeyboardButton("🔥Aʙᴏᴜᴛ", callback_data="about")
         ],
         [
-            InlineKeyboardButton("Owner", url=OWNER_LINK)
+            InlineKeyboardButton("⚡️Oᴡɴᴇʀ⚡️", url=OWNER_LINK)
         ]
     ])
 
@@ -320,6 +320,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
