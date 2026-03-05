@@ -1,6 +1,7 @@
 import os
 import logging
 import asyncio
+from database import add_user
 from pyrogram import Client, filters
 from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton, InputMediaPhoto
 
@@ -317,6 +318,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
