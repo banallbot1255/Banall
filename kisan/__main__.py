@@ -2,8 +2,6 @@ import os
 import logging
 import asyncio
 from pyrogram import Client, filters
-from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
-
 from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton, InputMediaPhoto
 
 logging.basicConfig(
@@ -242,4 +240,5 @@ async def help_callback(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
