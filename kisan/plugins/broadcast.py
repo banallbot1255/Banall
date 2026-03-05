@@ -18,6 +18,8 @@ async def broadcast(client, message):
     sent = 0
     failed = 0
 
+    status = await message.reply_text("Broadcast started...")
+
     for user in users:
 
         try:
@@ -30,6 +32,6 @@ async def broadcast(client, message):
 
             failed += 1
 
-    await message.reply_text(
-        f"📢 Broadcast Complete\n\n✅ Sent: {sent}\n❌ Failed: {failed}"
+    await status.edit(
+        f"Broadcast completed\n\nSent: {sent}\nFailed: {failed}"
     )
