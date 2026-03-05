@@ -27,7 +27,7 @@ async def get_users():
 
     users = []
 
-    async for user in users_col.find():
+    async for user in users_collection.find():
 
         users.append(user["_id"])
 
