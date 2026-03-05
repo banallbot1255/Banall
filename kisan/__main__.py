@@ -4,6 +4,8 @@ import asyncio
 from pyrogram import Client, filters
 from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
 
+from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton, InputMediaPhoto
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s"
@@ -38,14 +40,13 @@ async def check_join(client, user_id):
     try:
         member = await client.get_chat_member(FORCE_CHANNEL, user_id)
 
-        if member.status in ["member", "administrator", "creator"]:
+        if member.status not in ["left", "kicked"]:
             return True
 
     except Exception as e:
         logging.error(f"Join check error: {e}")
 
     return False
-
 
 # ---------------- GET PRIVATE INVITE LINK ----------------
 
@@ -60,11 +61,17 @@ async def get_invite_link(client):
 
         chat = await client.get_chat(FORCE_CHANNEL)
 
+        # public channel
+        if chat.username:
+            INVITE_LINK = f"https://t.me/{chat.username}"
+            return INVITE_LINK
+
+        # private channel
         if chat.invite_link:
             INVITE_LINK = chat.invite_link
             return INVITE_LINK
 
-        INVITE_LINK = await client.export_chat_invite_link(chat.id)
+        INVITE_LINK = await client.export_chat_invite_link(FORCE_CHANNEL)
 
         return INVITE_LINK
 
@@ -72,7 +79,6 @@ async def get_invite_link(client):
 
         logging.error(f"Invite link error: {e}")
         return "https://t.me"
-
 
 # ---------------- START ----------------
 
@@ -168,24 +174,27 @@ Click the buttons below to explore.
             ]
         ])
 
-        await query.message.edit_caption(
-            caption=text,
+        await query.message.edit_media(
+            media=InputMediaPhoto(
+                START_PIC,
+                caption=text
+            ),
             reply_markup=buttons
         )
-        return
 
-    invite = await get_invite_link(client)
+    else:
 
-    buttons = InlineKeyboardMarkup([
-        [InlineKeyboardButton("Join Channel", url=invite)],
-        [InlineKeyboardButton("Try Again", callback_data="tryagain")]
-    ])
+        invite = await get_invite_link(client)
 
-    await query.message.edit_text(
-        "❌ Pehle channel join karo.",
-        reply_markup=buttons
-    )
+        buttons = InlineKeyboardMarkup([
+            [InlineKeyboardButton("Join Channel", url=invite)],
+            [InlineKeyboardButton("Try Again", callback_data="tryagain")]
+        ])
 
+        await query.message.edit_text(
+            "❌ Pehle channel join karo.",
+            reply_markup=buttons
+        )
 
 # ---------------- BANALL ----------------
 
@@ -233,3 +242,4 @@ async def help_callback(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
