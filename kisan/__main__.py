@@ -114,11 +114,21 @@ async def start(client, message: Message):
     await sticker.delete()
 
     text = f"""
-Hey {user} 👋
+👋 Hᴇʟʟᴏ {user}!
 
-Welcome to Banall Bot.
+Wᴇʟᴄᴏᴍᴇ ᴛᴏ <a href="{BOT_USERNAME}">BᴀɴAʟʟ Bᴏᴛ 🚀</a>
 
-Click the buttons below to explore.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Tʜɪs ʙᴏᴛ ɪs sᴘᴇᴄɪᴀʟʟʏ ᴄʀᴇᴀᴛᴇᴅ ᴛᴏ ʙᴀɴ ᴀʟʟ ᴍᴇᴍʙᴇʀs ғʀᴏᴍ ᴀ ɢʀᴏᴜᴘ ǫᴜɪᴄᴋʟʏ ᴀɴᴅ ᴇғғɪᴄɪᴇɴᴛʟʏ.
+
+┏━━━━━━━━━━━━━━━━━━━┓
+⚡ Sᴜᴘᴇʀ ғᴀsᴛ ᴇxᴇᴄᴜᴛɪᴏɴ 
+🛡 Pᴏᴡᴇʀғᴜʟ ʙᴀɴɴɪɴɢ sʏsᴛᴇᴍ 
+┗━━━━━━━━━━━━━━━━━━━┛
+Iғ ʏᴏᴜ ᴡᴀɴᴛ ᴛᴏ ᴋɴᴏᴡ ʜᴏᴡ ᴛᴏ ᴜsᴇ ᴛʜᴇ ʙᴏᴛ ɪɴ ʏᴏᴜʀ ɢʀᴏᴜᴘ, ᴄʟɪᴄᴋ ᴛʜᴇ Hᴇʟᴘ ʙᴜᴛᴛᴏɴ ʙᴇʟᴏᴡ.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Mᴀᴋᴇ sᴜʀᴇ ᴛᴏ ʀᴇᴀᴅ ᴛʜᴇ ɪɴsᴛʀᴜᴄᴛɪᴏɴs ᴄᴀʀᴇғᴜʟʟʏ ʙᴇғᴏʀᴇ ᴜsɪɴɢ ᴛʜᴇ ʙᴏᴛ.
 """
 
     buttons = InlineKeyboardMarkup([
@@ -337,6 +347,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
