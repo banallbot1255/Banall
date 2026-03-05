@@ -139,7 +139,6 @@ Click the buttons below to explore.
 async def try_again(client, query):
 
     user_id = query.from_user.id
-
     joined = await check_join(client, user_id)
 
     if joined:
@@ -170,16 +169,16 @@ Click the buttons below to explore.
             ]
         ])
 
-        try:
-            await query.message.edit_media(
-                media=InputMediaPhoto(
-                    START_PIC,
-                    caption=text
-                ),
-                reply_markup=buttons
-            )
-        except:
-            await query.message.edit_text(text, reply_markup=buttons)
+        # old message delete
+        await query.message.delete()
+
+        # send fresh photo message
+        await client.send_photo(
+            chat_id=query.message.chat.id,
+            photo=START_PIC,
+            caption=text,
+            reply_markup=buttons
+        )
 
     else:
 
@@ -194,7 +193,6 @@ Click the buttons below to explore.
             "❌ Pehle channel join karo.",
             reply_markup=buttons
         )
-
 
 # ---------------- BANALL ----------------
 
@@ -242,4 +240,5 @@ async def help_callback(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
