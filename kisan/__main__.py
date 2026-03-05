@@ -323,7 +323,7 @@ Click the buttons below to explore.
     buttons = InlineKeyboardMarkup([
         [
             InlineKeyboardButton(
-                "➕ Add Me To Your Group",
+                "➕Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ",
                 url=f"https://t.me/{BOT_USERNAME}?startgroup=true"
             )
         ],
@@ -336,10 +336,22 @@ Click the buttons below to explore.
         ]
     ])
 
-    await query.message.edit_text(
-        text,
-        reply_markup=buttons
-    )
+    try:
+
+        await query.message.edit_media(
+            media=InputMediaPhoto(
+                START_PIC,
+                caption=text
+            ),
+            reply_markup=buttons
+        )
+
+    except:
+
+        await query.message.edit_text(
+            text,
+            reply_markup=buttons
+        )
 
 # ---------------- CANCEL ----------------
 
@@ -350,6 +362,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
