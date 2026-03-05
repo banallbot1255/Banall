@@ -276,13 +276,16 @@ async def about_callback(client, query):
 
     about_text = f"""
 ‣ 📝 𝐌𝐘 𝐃𝐄𝐓𝐀𝐈𝐋𝐒
-
-• Mʏ Nᴀᴍᴇ : <a href="https://t.me/TGBANALLROBOT">Tɢ Bᴀɴᴀʟʟ Bᴏᴛ⚡️</a>
-• Dᴇᴠᴇʟᴏᴘᴇʀ : <a href="{OWNER_LINK}">Cᴏᴅᴇ X🔥</a>
-• Lɪʙʀᴀʀʏ : <a href="https://docs.pyrogram.org/">Pʏʀᴏɢʀᴀᴍ⚡️</a>
-• Lᴀɴɢᴜᴀɢᴇ : <a href="https://www.python.org/">Pʏᴛʜᴏɴ 𝟹⚡️</a>
-• Bᴏᴛ Sᴇʀᴠᴇʀ : <a href="https://heroku.com/">Hᴇʀᴏᴋᴜ⚡️</a>
-• Bᴜɪʟᴅ Sᴛᴀᴛᴜs : ᴠ𝟸 [Uʟᴛʀᴀ Fᴀsᴛ]⚡️
+╔════════════════════════╗
+┃┏━━━━━━━━━━━━━━━━━
+┃┣• Mʏ Nᴀᴍᴇ : <a href="https://t.me/{BOT_USERNAME}">Tɢ Bᴀɴᴀʟʟ Bᴏᴛ⚡️</a>
+┃┣• Dᴇᴠᴇʟᴏᴘᴇʀ : <a href="{OWNER_LINK}">Cᴏᴅᴇ X🔥</a>
+┃┣• Lɪʙʀᴀʀʏ : <a href="https://docs.pyrogram.org/">Pʏʀᴏɢʀᴀᴍ⚡️</a>
+┃┣• Lᴀɴɢᴜᴀɢᴇ : <a href="https://www.python.org/">Pʏᴛʜᴏɴ 𝟹⚡️</a>
+┃┣• Bᴏᴛ Sᴇʀᴠᴇʀ : <a href="https://heroku.com/">Hᴇʀᴏᴋᴜ⚡️</a>
+┃┣• Bᴜɪʟᴅ Sᴛᴀᴛᴜs : ᴠ𝟸 [Uʟᴛʀᴀ Fᴀsᴛ]⚡️
+┃┗━━━━━━━━━━━━━━━━━
+╚════════════════════════╝
 """
 
     buttons = InlineKeyboardMarkup([
@@ -347,6 +350,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
