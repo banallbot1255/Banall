@@ -17,7 +17,7 @@ MONGO_URI = os.environ.get("MONGO_URI", "")
 ADMIN_ID = int(os.environ.get("ADMIN_ID", ""))
 
 # force channel id or username
-FORCE_CHANNEL = os.environ.get("FORCE_CHANNEL", "-1003855094263")
+FORCE_CHANNEL = os.environ.get("FORCE_CHANNEL", "-1003368424033")
 
 BOT_USERNAME = "TGBANALLROBOT"
 
@@ -322,6 +322,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
