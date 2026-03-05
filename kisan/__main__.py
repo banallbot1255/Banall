@@ -95,8 +95,8 @@ async def start(client, message: Message):
         invite_link = await get_invite_link(client)
 
         buttons = InlineKeyboardMarkup([
-            [InlineKeyboardButton("🔔 Join Channel", url=invite_link)],
-            [InlineKeyboardButton("✅ Try Again", callback_data="tryagain")]
+            [InlineKeyboardButton("🔔Jᴏɪɴ Cʜᴀɴɴᴇʟ", url=invite_link)],
+            [InlineKeyboardButton("✅Tʀʏ Aɢᴀɪɴ", callback_data="tryagain")]
         ])
 
         await message.reply_text(
@@ -190,8 +190,8 @@ Click the buttons below to explore.
         invite = await get_invite_link(client)
 
         buttons = InlineKeyboardMarkup([
-            [InlineKeyboardButton("🔔 Join Channel", url=invite)],
-            [InlineKeyboardButton("✅ Try Again", callback_data="tryagain")]
+            [InlineKeyboardButton("🔔Jᴏɪɴ Cʜᴀɴɴᴇʟ", url=invite)],
+            [InlineKeyboardButton("✅Tʀʏ Aɢᴀɪɴ", callback_data="tryagain")]
         ])
 
         await query.message.edit_text(
@@ -320,6 +320,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
