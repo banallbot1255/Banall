@@ -108,12 +108,12 @@ async def start(client, message: Message):
 
     user = message.from_user.mention
 
-# send animated sticker
-sticker = await message.reply_sticker(START_STICKER)
-await asyncio.sleep(2)
-await sticker.delete()
+    # send animated sticker
+    sticker = await message.reply_sticker(START_STICKER)
+    await asyncio.sleep(2)
+    await sticker.delete()
 
-text = f"""
+    text = f"""
 Hey {user} 👋
 
 Welcome to Banall Bot.
@@ -153,6 +153,7 @@ async def try_again(client, query):
     joined = await check_join(client, user_id)
 
     if joined:
+        
 # send animated sticker
         sticker = await client.send_sticker(
             chat_id=query.message.chat.id,
@@ -336,6 +337,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
