@@ -12,7 +12,6 @@ logging.basicConfig(
 API_ID = int(os.environ.get("API_ID", 123456))
 API_HASH = os.environ.get("API_HASH", "YOUR_API_HASH")
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
-ADMINS = list(map(int, os.environ.get("ADMINS", "7504344381").split()))
 
 # force channel id or username
 FORCE_CHANNEL = os.environ.get("FORCE_CHANNEL", "-1003855094263")
@@ -32,7 +31,6 @@ UPDATE_LINK = "https://t.me/your_update_channel"
 OWNER_LINK = "https://t.me/C4DX1"
 
 INVITE_LINK = None
-USERS = set()
 
 # ---------------- FORCE JOIN CHECK ----------------
 
@@ -83,7 +81,6 @@ async def get_invite_link(client):
 
 @app.on_message(filters.command("start"))
 async def start(client, message: Message):
-    USERS.add(message.from_user.id)
     user_id = message.from_user.id
 
     joined = await check_join(client, user_id)
@@ -221,46 +218,6 @@ async def banall(client, message: Message):
 
     await asyncio.gather(*tasks, return_exceptions=True)
 
-#----------------- Stats ---------------
-
-@app.on_message(filters.command("stats"))
-async def stats(client, message: Message):
-
-    if message.from_user.id not in ADMINS:
-        return
-
-    total = len(USERS)
-
-    await message.reply_text(
-        f"📊 Bot Statistics\n\n👤 Total Users: {total}"
-    )
-
-#--------------- Broadcast ------------
-
-@app.on_message(filters.command("broadcast") & filters.reply)
-async def broadcast(client, message: Message):
-
-    if message.from_user.id not in ADMINS:
-        return
-
-    msg = message.reply_to_message
-
-    success = 0
-    failed = 0
-
-    for user in USERS:
-
-        try:
-            await msg.copy(user)
-            success += 1
-
-        except:
-            failed += 1
-
-    await message.reply_text(
-        f"📢 Broadcast Completed\n\n✅ Sent: {success}\n❌ Failed: {failed}"
-    )
-    
 # ---------------- HELP ----------------
 
 @app.on_callback_query(filters.regex("^help$"))
@@ -358,6 +315,7 @@ async def cancel(client, query):
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
 
