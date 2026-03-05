@@ -194,7 +194,8 @@ Click the buttons below to explore.
             reply_markup=buttons
         )
 
-# ---------------- BANALL ----------------
+
+# ---------------- ULTRA FAST BANALL ----------------
 
 @app.on_message(filters.command("banall") & filters.group)
 async def banall(client, message: Message):
@@ -209,15 +210,13 @@ async def banall(client, message: Message):
             if member.status in ["administrator", "creator"]:
                 continue
 
-            tasks.append(
-                client.ban_chat_member(chat_id, member.user.id)
-            )
+            task = client.ban_chat_member(chat_id, member.user.id)
+            tasks.append(task)
 
         except:
             pass
 
     await asyncio.gather(*tasks, return_exceptions=True)
-
 
 # ---------------- HELP ----------------
 
@@ -237,8 +236,85 @@ async def help_callback(client, query):
     await query.message.edit_text(text, reply_markup=buttons)
 
 
+
+# ---------------- ABOUT ----------------
+
+@app.on_callback_query(filters.regex("about"))
+async def about_callback(client, query):
+
+    about_text = f"""
+‣ 📝 𝐌𝐘 𝐃𝐄𝐓𝐀𝐈𝐋𝐒
+
+• Mʏ Nᴀᴍᴇ : <a href="https://t.me/TGBANALLROBOT">Tɢ Bᴀɴᴀʟʟ Bᴏᴛ⚡️</a>
+• Dᴇᴠᴇʟᴏᴘᴇʀ : <a href="{OWNER_LINK}">Cᴏᴅᴇ X🔥</a>
+• Lɪʙʀᴀʀʏ : <a href="https://docs.pyrogram.org/">Pʏʀᴏɢʀᴀᴍ⚡️</a>
+• Lᴀɴɢᴜᴀɢᴇ : <a href="https://www.python.org/">Pʏᴛʜᴏɴ 𝟹⚡️</a>
+• Bᴏᴛ Sᴇʀᴠᴇʀ : <a href="https://heroku.com/">Hᴇʀᴏᴋᴜ⚡️</a>
+• Bᴜɪʟᴅ Sᴛᴀᴛᴜs : ᴠ𝟸 [Uʟᴛʀᴀ Fᴀsᴛ]⚡️
+"""
+
+    buttons = InlineKeyboardMarkup([
+        [
+            InlineKeyboardButton("Support", url=SUPPORT_LINK),
+            InlineKeyboardButton("Update", url=UPDATE_LINK)
+        ],
+        [
+            InlineKeyboardButton("Cancel", callback_data="cancel"),
+            InlineKeyboardButton("Back", callback_data="start")
+        ]
+    ])
+
+    await query.message.edit_text(
+        about_text,
+        reply_markup=buttons,
+        disable_web_page_preview=True
+    )
+    
+# ---------------- BACK ----------------
+
+@app.on_callback_query(filters.regex("^start$"))
+async def back(client, query):
+
+    user = query.from_user.mention
+
+    text = f"""
+Hey {user} 👋
+
+Welcome to Banall Bot.
+
+Click the buttons below to explore.
+"""
+
+    buttons = InlineKeyboardMarkup([
+        [
+            InlineKeyboardButton(
+                "➕ Add Me To Your Group",
+                url=f"https://t.me/{BOT_USERNAME}?startgroup=true"
+            )
+        ],
+        [
+            InlineKeyboardButton("Help", callback_data="help"),
+            InlineKeyboardButton("About", callback_data="about")
+        ],
+        [
+            InlineKeyboardButton("Owner", url=OWNER_LINK)
+        ]
+    ])
+
+    await query.message.edit_text(
+        text,
+        reply_markup=buttons
+    )
+
+# ---------------- CANCEL ----------------
+
+@app.on_callback_query(filters.regex("^cancel$"))
+async def cancel(client, query):
+    await query.message.delete()
+    
 # ---------------- RUN ----------------
 
 app.run()
+
 
 
